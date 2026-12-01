@@ -9,6 +9,7 @@ import LeadUploadModal from "@/components/LeadUploadModal";
 import JsonLd from "@/components/JsonLd";
 import { organizationLd } from "@/lib/schema";
 import { SITE } from "@/lib/site";
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 const heading = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
 const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <LeadUploadModal />
         </Providers>
+        <SpeedInsights />
       </body>
     </html>
   );
