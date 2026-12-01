@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter, Newsreader, Noto_Sans_Arabic } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter, Newsreader, IBM_Plex_Sans_Arabic } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Providers from "@/components/Providers";
 import Navbar from "@/components/Navbar";
@@ -12,7 +13,18 @@ import { SITE } from "@/lib/site";
 const heading = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
 const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
-const arabic = Noto_Sans_Arabic({ subsets: ["arabic"], variable: "--font-arabic", display: "swap" });
+// Arabic text: DIN Next Arabic (Regular 400, Medium 500, Bold 700, Black 900), supplied by the site owner (licence to be confirmed by them).
+// IBM Plex Sans Arabic (free, OFL) stays as a fallback only.
+const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-arabic", display: "swap", preload: false });
+const din = localFont({
+  src: [
+    { path: "../fonts/DINNextArabic-Regular.otf", weight: "400", style: "normal" },
+    { path: "../fonts/DINNextArabic-Medium.otf", weight: "500", style: "normal" },
+    { path: "../fonts/DINNextArabic-Bold.otf", weight: "700", style: "normal" },
+    { path: "../fonts/DINNextArabic-Black.otf", weight: "900", style: "normal" },
+  ],
+  variable: "--font-din", display: "swap", preload: false, // loads only when Arabic text is shown
+});
 
 const TITLE = "Writing Lab | English Editing & Academic Writing by PhD-Qualified Editors";
 const DESC = "Publication-ready English editing for research papers and theses. Native-speaker, PhD-qualified subject specialists, instant price calculator, tracked changes, NDA and a free sample edit.";
@@ -39,7 +51,7 @@ const INIT = `(function(){try{var p=JSON.parse(localStorage.getItem('wl-prefs')|
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" data-theme="light" suppressHydrationWarning className={`${heading.variable} ${body.variable} ${serif.variable} ${arabic.variable}`}>
+    <html lang="en" dir="ltr" data-theme="light" suppressHydrationWarning className={`${heading.variable} ${body.variable} ${serif.variable} ${arabic.variable} ${din.variable}`}>
       <head><script dangerouslySetInnerHTML={{ __html: INIT }} /></head>
       <body>
         <JsonLd data={organizationLd()} />

@@ -15,8 +15,8 @@ const config: Config = {
         navy: "#120F2E", // always-dark surface (hero panels, footer)
       },
       fontFamily: {
-        heading: ["var(--font-heading)", "var(--font-arabic)", "sans-serif"],
-        body: ["var(--font-body)", "var(--font-arabic)", "sans-serif"],
+        heading: ["var(--font-heading)", "var(--font-din)", "var(--font-arabic)", "sans-serif"],
+        body: ["var(--font-body)", "var(--font-din)", "var(--font-arabic)", "sans-serif"],
         serif: ["var(--font-serif)", "Georgia", "serif"],
       },
       keyframes: {
