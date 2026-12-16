@@ -6,6 +6,7 @@ import Providers from "@/components/Providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LeadUploadModal from "@/components/LeadUploadModal";
+import StickyQuoteBar from "@/components/StickyQuoteBar";
 import JsonLd from "@/components/JsonLd";
 import { organizationLd } from "@/lib/schema";
 import { SITE } from "@/lib/site";
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <Footer />
           <LeadUploadModal />
+          <StickyQuoteBar />
         </Providers>
       </body>
     </html>

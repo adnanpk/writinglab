@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useApp } from "./Providers";
-import Reveal from "./Reveal";
 
 const FIRST_MS = 350;   // delay before step 1 lights up
 const STEP_MS = 850;    // time between steps (the connector line grows in sync)
@@ -51,12 +50,10 @@ export default function WorkflowSteps() {
   return (
     <section id="process" aria-labelledby="flow-h" className="bg-mist py-16 sm:py-24">
       <div className="container-x">
-        <Reveal>
-          <div className="mx-auto max-w-2xl text-center">
+        <div className="mx-auto max-w-2xl text-center">
             <h2 id="flow-h" className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t.flow.title}</h2>
             <p className="mt-3 text-muted">{t.flow.sub}</p>
           </div>
-        </Reveal>
 
         <div ref={ref} className="relative mt-14">
           {/* Horizontal track (desktop): runs from the first to the last step in reading order */}
@@ -76,7 +73,7 @@ export default function WorkflowSteps() {
               return (
                 <li key={s.t} className="flex gap-4 lg:flex-col lg:items-center lg:text-center" aria-current={i === active - 1 ? "step" : undefined}>
                   <span className={`relative z-10 grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 font-heading text-sm font-bold transition-all duration-500 ${on ? "scale-110 border-cobalt bg-cobalt text-white shadow-lg shadow-cobalt/30" : "border-line bg-surface text-muted"}`}>{i + 1}</span>
-                  <div className={`flex-1 rounded-2xl border bg-surface p-5 text-start transition-all duration-700 lg:w-full lg:text-center ${on ? "translate-y-0 border-cobalt/40 opacity-100 shadow-md shadow-cobalt/10" : "translate-y-1.5 border-line opacity-55"}`}>
+                  <div className={`flex-1 rounded-2xl border bg-surface p-5 text-start transition-all duration-700 lg:w-full lg:text-center ${on ? "translate-y-0 border-cobalt/40 opacity-100 shadow-md shadow-cobalt/10" : "translate-y-1 border-line opacity-90"}`}>
                     <h3 className="text-base font-bold">{s.t}</h3>
                     <p className="mt-1.5 text-sm text-muted">{s.d}</p>
                   </div>

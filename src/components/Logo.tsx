@@ -8,11 +8,11 @@ export function LogoMark({ size = 36 }: { size?: number }) {
     </svg>
   );
 }
-export default function Logo({ light = false }: { light?: boolean }) {
+export default function Logo({ light = false, compact = false }: { light?: boolean; compact?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2.5" dir="ltr">
       <LogoMark />
-      <span className={`whitespace-nowrap font-heading text-[19px] font-extrabold sm:text-xl tracking-tight ${light ? "text-white" : "text-ink"}`}>
+      <span className={`${compact ? "max-[379px]:hidden " : ""}whitespace-nowrap font-heading text-[19px] font-extrabold sm:text-xl tracking-tight ${light ? "text-white" : "text-ink"}`}>
         Writing <span className="text-cobalt-fg">Lab</span>
       </span>
     </span>

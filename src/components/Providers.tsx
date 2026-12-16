@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { DICT, type Dict, type Lang } from "@/lib/i18n";
 import { DEFAULT_QUOTE, type QuoteInput } from "@/lib/pricing";
 
@@ -28,6 +28,7 @@ export default function Providers({ children }: { children: ReactNode }) {
   const [quote, setQuoteState] = useState<QuoteInput>(DEFAULT_QUOTE);
   const [modal, setModal] = useState<null | "quote" | "sample">(null);
   const [ready, setReady] = useState(false);
+  const prevLang = useRef<Lang | null>(null);
 
   // Load saved prefs; otherwise detect language from the device
   useEffect(() => {
@@ -35,6 +36,7 @@ export default function Providers({ children }: { children: ReactNode }) {
     try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch {}
     const deviceAr = (navigator.languages?.length ? navigator.languages : [navigator.language]).some((l) => l?.toLowerCase().startsWith("ar"));
     setPrefs({ ...DEFAULT_PREFS, lang: deviceAr ? "ar" : "en", ...saved });
+    try { const q = JSON.parse(sessionStorage.getItem("wl-quote") || "null"); if (q && typeof q === "object") setQuoteState((s) => ({ ...s, ...q })); } catch {}
     setReady(true);
   }, []);
 
@@ -46,6 +48,8 @@ export default function Providers({ children }: { children: ReactNode }) {
     apply();
     root.setAttribute("data-fs", prefs.fs);
     root.setAttribute("data-accent", prefs.accent);
+    if (prevLang.current && prevLang.current !== prefs.lang) { root.classList.add("lang-swap"); window.setTimeout(() => root.classList.remove("lang-swap"), 420); }
+    prevLang.current = prefs.lang;
     root.lang = prefs.lang; root.dir = DICT[prefs.lang].dir;
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs)); } catch {}
     if (prefs.theme !== "auto") return;
@@ -53,6 +57,8 @@ export default function Providers({ children }: { children: ReactNode }) {
     mq.addEventListener("change", apply);
     return () => mq.removeEventListener("change", apply);
   }, [prefs, ready]);
+
+  useEffect(() => { if (ready) { try { sessionStorage.setItem("wl-quote", JSON.stringify(quote)); } catch {} } }, [quote, ready]);
 
   const setPref = useCallback(<K extends keyof Prefs>(k: K, v: Prefs[K]) => setPrefs((p) => ({ ...p, [k]: v })), []);
   const resetPrefs = useCallback(() => setPrefs((p) => ({ ...DEFAULT_PREFS, lang: p.lang })), []);

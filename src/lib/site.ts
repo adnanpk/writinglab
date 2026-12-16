@@ -20,3 +20,6 @@ export const SITE = {
 };
 export const waLink = (text: string) =>
   SITE.whatsapp ? `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}` : "";
+
+/** Show the testimonials section only once real, attributable quotes replace the placeholders in lib/i18n.ts. */
+export const SHOW_TESTIMONIALS = false;

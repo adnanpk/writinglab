@@ -28,3 +28,35 @@ export const COMMENTS = [
   "“Reason for that” is vague. “Underlying mechanism” is the expected term here. Please confirm the intended meaning.",
   "Subject–verb agreement: the subject “mechanism” is singular, so “requires”.",
 ];
+
+// Short snippet for the hero (a different sentence from the showcase, so the demos do not repeat).
+export const PEEK: Seg[] = [
+  { t: "These ", k: "same" },
+  { t: "finding", k: "del" }, { t: "findings", k: "ins", c: 0 },
+  { t: " suggest that the new method ", k: "same" },
+  { t: "are", k: "del" }, { t: "is", k: "ins", c: 1 },
+  { t: " more efficient than previous ones.", k: "same" },
+];
+export const PEEK_NOTES = ["Plural noun after “these”.", "Subject–verb agreement: “method … is”."];
+
+// Second and third excerpts (engineering, social sciences) used by the live-edit loop and the closing mock-up.
+export const ENGINEERING: Seg[] = [
+  { t: "The proposed controller ", k: "same" },
+  { t: "reduce", k: "del" }, { t: "reduces", k: "ins", c: 0 },
+  { t: " the settling time by 40% compared ", k: "same" },
+  { t: "to", k: "del" }, { t: "with", k: "ins", c: 1 },
+  { t: " the baseline", k: "same" },
+  { t: ", however", k: "del" }, { t: "; however,", k: "ins", c: 2 },
+  { t: " the overshoot ", k: "same" },
+  { t: "were", k: "del" }, { t: "was", k: "ins", c: 3 },
+  { t: " not eliminated completely.", k: "same" },
+];
+export const SOCIAL: Seg[] = [
+  { t: "Participants ", k: "same" },
+  { t: "was", k: "del" }, { t: "were", k: "ins", c: 0 },
+  { t: " asked to rate ", k: "same" },
+  { t: "there", k: "del" }, { t: "their", k: "ins", c: 1 },
+  { t: " satisfaction on a five-point scale, which ", k: "same" },
+  { t: "indicate", k: "del" }, { t: "indicates", k: "ins", c: 2 },
+  { t: " generally positive attitudes.", k: "same" },
+];

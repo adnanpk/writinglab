@@ -16,7 +16,7 @@ export default function Reveal({ children, className = "", delay = 0, as = "div"
   }, []);
   return createElement(as, {
     ref: (n: HTMLElement | null) => { ref.current = n; },
-    className: `transition-[opacity,transform] duration-[800ms] ease-[cubic-bezier(.22,1,.36,1)] will-change-transform ${hidden ? "translate-y-8 opacity-0" : "translate-y-0 opacity-100"} ${className}`,
+    className: `transition-[opacity,transform] duration-[600ms] ease-[cubic-bezier(.22,1,.36,1)] will-change-transform ${hidden ? "translate-y-4 opacity-0" : "translate-y-0 opacity-100"} ${className}`,
     style: { transitionDelay: hidden ? "0ms" : `${delay}ms` },
   }, children);
 }

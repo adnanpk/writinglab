@@ -16,12 +16,11 @@ export default function BeforeAfterShowcase() {
   return (
     <section id="sample" aria-labelledby="show-h" className="bg-mist py-16 sm:py-20">
       <div className="container-x">
-        <Reveal>
         <div className="mx-auto max-w-2xl text-center">
           <h2 id="show-h" className="text-2xl font-extrabold sm:text-3xl">{s.title}</h2>
           <p className="mt-3 text-muted">{s.sub}</p>
+            <p className="mt-2 text-sm font-semibold text-cobalt-fg">{s.caption}</p>
         </div>
-        </Reveal>
         <Reveal><div className="mt-8 grid gap-4 lg:grid-cols-[1fr_320px]">
           <div className="rounded-2xl border border-line bg-surface">
             <div className="flex items-center justify-between gap-2 border-b border-line p-3">
@@ -45,7 +44,7 @@ export default function BeforeAfterShowcase() {
                     return (
                       <button key={i} type="button" onClick={() => setActive(g.c!)} aria-pressed={on} aria-label={`Change ${g.c! + 1}`}
                         className={`rounded px-0.5 font-serif underline decoration-2 underline-offset-2 ${on ? "bg-emerald-brand/25" : "bg-emerald-brand/10"} text-emerald-700 decoration-emerald-brand dark:text-emerald-300`}>
-                        {g.t}<sup className="ms-0.5 text-[10px] font-bold">{g.c! + 1}</sup>
+                        {g.t}<sup className="ms-0.5 text-xs font-bold">{g.c! + 1}</sup>
                       </button>
                     );
                   })}

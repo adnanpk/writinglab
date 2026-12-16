@@ -7,6 +7,7 @@ import { SITE, waLink } from "@/lib/site";
 type Svc = "edit" | "write";
 const MAX = 25 * 1024 * 1024;
 const okExt = (n: string) => /\.(docx?|pdf)$/i.test(n);
+const EMPTY = { name: "", email: "", whatsapp: "", field: "", journal: "", deadline: "", notes: "" };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default function LeadUploadModal() {
@@ -29,11 +30,20 @@ export default function LeadUploadModal() {
   useEffect(() => {
     if (!modal) return;
     opener.current = document.activeElement as HTMLElement;
-    setStatus("idle"); setTouched({}); setSvc("edit");
+    setStatus("idle"); setTouched({});
+    let draft: { v?: typeof EMPTY; svc?: string } | null = null;
+    try { draft = JSON.parse(sessionStorage.getItem("wl-draft") || "null"); } catch {}
+    if (draft?.v) setV({ ...EMPTY, ...draft.v });
+    setSvc(draft?.svc === "write" ? "write" : "edit");
     document.body.style.overflow = "hidden";
     setTimeout(() => panel.current?.querySelector<HTMLElement>("input,select,textarea,button")?.focus(), 30);
     return () => { document.body.style.overflow = ""; opener.current?.focus?.(); };
   }, [modal]);
+
+  useEffect(() => {
+    if (!modal || status === "done") return;
+    try { sessionStorage.setItem("wl-draft", JSON.stringify({ v, svc })); } catch {}
+  }, [v, svc, modal, status]);
 
   // Esc + focus trap
   useEffect(() => {
@@ -84,11 +94,14 @@ export default function LeadUploadModal() {
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error("fail");
       setRef(data.ref); setStatus("done");
+      try { sessionStorage.removeItem("wl-draft"); } catch {}
+      setV(EMPTY); setFile(null); setConsent(false);
     } catch { setStatus("error"); }
   }
 
   const label = "mb-1.5 block text-xs font-semibold";
-  const errCls = "mt-1 text-xs font-medium text-rose-600 dark:text-rose-400";
+  const errCls = "mt-1 flex items-start gap-1.5 text-xs font-medium text-rose-600 dark:text-rose-400";
+  const ErrIcon = () => (<svg className="mt-px shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 16.5v.5" /></svg>);
   const wa = waLink(`Hi Writing Lab, my reference is ${ref}`);
 
   return (
@@ -118,6 +131,7 @@ export default function LeadUploadModal() {
           <form onSubmit={onSubmit} noValidate>
             <h2 id="modal-title" className="pe-10 text-xl font-extrabold">{isSample ? m.sampleTitle : m.quoteTitle}</h2>
             <p className="mt-1 text-sm text-muted">{isSample ? m.sampleSub : m.quoteSub}</p>
+            <p className="mt-2 text-xs text-muted"><span aria-hidden="true" className="text-rose-600 dark:text-rose-400">*</span> {m.required}</p>
 
             {!isSample && (
               <>
@@ -137,14 +151,14 @@ export default function LeadUploadModal() {
 
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
-                <label htmlFor="f-name" className={label}>{m.name}</label>
-                <input id="f-name" className="field" autoComplete="name" value={v.name} onChange={set("name")} onBlur={() => touch("name")} aria-invalid={!!err("name")} aria-describedby={err("name") ? "e-name" : undefined} />
-                {err("name") && <p id="e-name" className={errCls}>{err("name")}</p>}
+                <label htmlFor="f-name" className={label}>{m.name}<span aria-hidden="true" className="text-rose-600 dark:text-rose-400"> *</span></label>
+                <input id="f-name" className="field" autoComplete="name" value={v.name} onChange={set("name")} onBlur={() => touch("name")} aria-required="true" aria-invalid={!!err("name")} aria-describedby={err("name") ? "e-name" : undefined} />
+                {err("name") && <p id="e-name" className={errCls}><ErrIcon />{err("name")}</p>}
               </div>
               <div>
-                <label htmlFor="f-email" className={label}>{m.email}</label>
-                <input id="f-email" type="email" className="field" autoComplete="email" dir="ltr" value={v.email} onChange={set("email")} onBlur={() => touch("email")} aria-invalid={!!err("email")} aria-describedby={err("email") ? "e-email" : undefined} />
-                {err("email") && <p id="e-email" className={errCls}>{err("email")}</p>}
+                <label htmlFor="f-email" className={label}>{m.email}<span aria-hidden="true" className="text-rose-600 dark:text-rose-400"> *</span></label>
+                <input id="f-email" type="email" className="field" autoComplete="email" dir="ltr" value={v.email} onChange={set("email")} onBlur={() => touch("email")} aria-required="true" aria-invalid={!!err("email")} aria-describedby={err("email") ? "e-email" : undefined} />
+                {err("email") && <p id="e-email" className={errCls}><ErrIcon />{err("email")}</p>}
               </div>
               <div>
                 <label htmlFor="f-wa" className={label}>{m.whatsapp}</label>
@@ -165,10 +179,10 @@ export default function LeadUploadModal() {
             </div>
 
             <div className="mt-4">
-              <label htmlFor="f-file" className={label}>{m.file}</label>
+              <label htmlFor="f-file" className={label}>{m.file}{fileRequired && <span aria-hidden="true" className="text-rose-600 dark:text-rose-400"> *</span>}</label>
               <input id="f-file" type="file" accept=".doc,.docx,.pdf" className="field file:me-3 file:rounded-md file:border-0 file:bg-cobalt file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white"
                 onChange={(e) => { setFile(e.target.files?.[0] ?? null); touch("file"); }} aria-invalid={!!err("file")} aria-describedby="f-file-h" />
-              <p id="f-file-h" className={err("file") ? errCls : "mt-1 text-xs text-muted"}>{err("file") || m.fileHint}</p>
+              <p id="f-file-h" className={err("file") ? errCls : "mt-1 text-xs text-muted"}>{err("file") && <ErrIcon />}{err("file") || m.fileHint}</p>
             </div>
             <div className="mt-4">
               <label htmlFor="f-notes" className={label}>{m.notes}</label>
@@ -179,7 +193,7 @@ export default function LeadUploadModal() {
                 <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[rgb(var(--accent))]" checked={consent} onChange={(e) => { setConsent(e.target.checked); touch("consent"); }} aria-invalid={!!err("consent")} />
                 <span>{m.consent} (<a className="text-cobalt-fg underline" href="/terms" target="_blank">{t.footer.terms}</a> · <a className="text-cobalt-fg underline" href="/privacy" target="_blank">{t.footer.privacy}</a>)</span>
               </label>
-              {err("consent") && <p className={errCls}>{err("consent")}</p>}
+              {err("consent") && <p className={errCls}><ErrIcon />{err("consent")}</p>}
             </div>
 
             {status === "error" && (
@@ -187,7 +201,7 @@ export default function LeadUploadModal() {
                 {m.errServer} {SITE.whatsapp && <a className="underline" href={waLink("Hi Writing Lab")}>WhatsApp</a>}
               </p>
             )}
-            <button type="submit" disabled={status === "sending"} className="btn-primary mt-5 w-full disabled:opacity-60">{status === "sending" ? m.sending : m.submit}</button>
+            <button type="submit" disabled={status === "sending"} className="btn-primary mt-5 w-full disabled:opacity-60">{status === "sending" ? m.sending : isSample ? m.submitSample : m.submit}</button>
           </form>
         )}
       </div>

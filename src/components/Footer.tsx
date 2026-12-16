@@ -6,11 +6,11 @@ import { SITE } from "@/lib/site";
 export default function Footer() {
   const { t, openModal } = useApp();
   const f = t.footer;
-  const row = (label: string, val: string, href?: string) => (
+  const row = (label: string, val: string, href?: string) => val ? (
     <li className="text-sm"><span className="text-muted">{label}: </span>
-      {val ? (href ? <a className="hover:underline" href={href}><bdi>{val}</bdi></a> : <bdi>{val}</bdi>) : <span className="text-muted/60">{f.soon}</span>}
+      {href ? <a className="hover:underline" href={href}><bdi>{val}</bdi></a> : <bdi>{val}</bdi>}
     </li>
-  );
+  ) : null;
   const socials = Object.entries(SITE.social).filter(([, u]) => u);
   return (
     <footer data-surface="dark" className="overflow-hidden bg-page text-ink">
@@ -20,7 +20,7 @@ export default function Footer() {
           <p className="mt-4 font-heading text-base font-bold text-cobalt-fg">{f.slogan}</p>
           <p className="mt-2 text-sm text-muted">{f.tag}</p>
           <ul className="mt-5 flex flex-wrap gap-2" aria-label="Trust">
-            {t.trust.items.slice(0, 2).map((x) => (<li key={x.t} className="rounded-full border border-line px-3 py-1 text-[11px] font-semibold text-muted">{x.t}</li>))}
+            {t.trust.items.slice(0, 2).map((x) => (<li key={x.t} className="rounded-full border border-line px-3 py-1 text-xs font-semibold text-muted">{x.t}</li>))}
           </ul>
         </div>
         <nav aria-label={f.services}>
@@ -42,6 +42,7 @@ export default function Footer() {
         </nav>
         <div>
           <h2 className="mb-3 text-sm font-bold">{f.contact}</h2>
+          <button type="button" onClick={() => openModal("quote")} className="btn-ghost mb-4 !px-4 !py-2 !text-xs">{f.message}</button>
           <ul className="space-y-2">
             {row(f.email, SITE.email, SITE.email ? `mailto:${SITE.email}` : undefined)}
             {row(f.whatsapp, SITE.whatsapp ? `+${SITE.whatsapp}` : "", SITE.whatsapp ? `https://wa.me/${SITE.whatsapp}` : undefined)}
@@ -55,7 +56,7 @@ export default function Footer() {
           )}
         </div>
       </div>
-      <div className="container-x flex flex-col items-center justify-between gap-2 border-t border-line py-5 text-xs text-muted sm:flex-row">
+      <div className="container-x flex flex-col items-center justify-between gap-2 border-t border-line py-5 text-xs text-muted max-md:pb-24 sm:flex-row">
         <span>© {new Date().getFullYear()} Writing Lab. {f.rights}</span>
       </div>
       {/* Oversized wordmark, decorative */}

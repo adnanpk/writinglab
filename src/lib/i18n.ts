@@ -3,7 +3,7 @@ export type Lang = "en" | "ar";
 const en = {
   dir: "ltr",
   brand: "Writing Lab",
-  nav: { pricing: "Pricing", compare: "Compare", sample: "Track Changes", process: "How it works", writing: "Writing Services", faq: "FAQ", quote: "Instant Quote", menu: "Menu", skip: "Skip to content" },
+  nav: { freeSample: "Free sample", pricing: "Pricing", compare: "Compare", sample: "Track Changes", process: "How it works", writing: "Writing Services", faq: "FAQ", quote: "Get a quote", menu: "Menu", skip: "Skip to content" },
   settings: {
     title: "Display settings", open: "Display settings", theme: "Appearance", auto: "Auto", light: "Day", dark: "Night",
     fontSize: "Text size", sizes: { sm: "Small", md: "Default", lg: "Large", xl: "Extra large" },
@@ -22,7 +22,7 @@ const en = {
     turn: "Turnaround", currency: "Currency", promo: "Promo code", promoApply: "Promo applied", promoBad: "Code not recognised",
     perWord: "per word", subtotal: "Subtotal", volume: "Volume discount", promoLine: "Promo discount", total: "Your price",
     delivery: "Delivered in about", hours: "hours", days: "days", save: "Save", cta: "Lock in this quote", note: "Final price is confirmed after we review your file. No payment is taken on this page.",
-    popular: "Most popular", from: "from",
+    popular: "Most popular", from: "from", needWords: "Enter a word count to see your price.",
     turnLabels: { "24h": "24 hours", "7d": "7 days", "15d": "15 days" },
   },
   tiers: {
@@ -37,11 +37,11 @@ const en = {
     pro: ["Peer review by a subject expert", "Focus on high-impact journals", "Deeper review of core science and novelty"],
   },
   pricing: {
-    wordsUnit: "words", compare: "Compare all features", controls: "Tailor your price",
+    seeIncluded: "See what's included", hideIncluded: "Hide details", wordsUnit: "words", compare: "Compare all features", controls: "Tailor your price",
     strip: {
       sample: { k: "Free", t: "Not sure yet?", d: "Send up to 500 words and get a free sample edit.", cta: "Get a free sample" },
       writing: { k: "Writing", t: "Need it written?", d: "Research papers, theses and more, written with you.", cta: "See writing services" },
-      inst: { k: "Teams", t: "Universities & journals", d: "Bulk volumes and a dedicated editor team.", cta: "Contact us" },
+      inst: { k: "Teams", t: "Universities & journals", d: "Bulk volumes and a dedicated editor team.", cta: "Request a team quote" },
     },
   },
   personas: {
@@ -90,10 +90,11 @@ const en = {
       ] },
     ],
     cta: "Get a quote",
+    humanHint: "Rewrites stiff phrasing so it reads naturally.",
   },
   show: {
     title: "See exactly what we change", sub: "Real editing, shown the way you'll receive it: tracked changes in Word, with editor comments in the margin.",
-    original: "Original", tracked: "Track Changes", clean: "Clean copy", comments: "Editor comments", hint: "Tap a highlighted change to read the editor's note.",
+    caption: "Sample: an English manuscript edited with Track Changes", original: "Original", tracked: "Track Changes", clean: "Clean copy", comments: "Editor comments", hint: "Tap a highlighted change to read the editor's note.",
     noteLabel: "Editor's note", none: "Select a change to see the comment.",
   },
   live: { title: "Watch a sentence get edited", sub: "A loop of what happens inside your manuscript.", replay: "Live edit preview", before: "Before", after: "After" },
@@ -144,18 +145,19 @@ const en = {
     ],
   },
   modal: {
-    quoteTitle: "Lock in your quote", sampleTitle: "Get your free sample edit",
+    quoteTitle: "Get your quote", sampleTitle: "Get your free sample edit",
     quoteSub: "Share your details and manuscript. We'll confirm your quote within a few hours.", sampleSub: "Upload up to 500 words. No payment needed.",
-    summary: "Your quote", name: "Full name", email: "Email address", whatsapp: "WhatsApp number (optional)", field: "Field / discipline",
+    summary: "Your quote", name: "Full name", email: "Email address", whatsapp: "WhatsApp number (optional)", field: "Field / discipline (optional)",
     journal: "Target journal (optional)", deadline: "Deadline (optional)", file: "Manuscript file", fileHint: "DOC, DOCX or PDF, up to 25 MB", notes: "Notes for the editor (optional)",
     service: "Service", svcEdit: "English editing", svcWrite: "Writing service", consent: "I agree to the Terms and Privacy Policy.",
-    submit: "Send my request", sending: "Sending…", close: "Close",
-    errName: "Please enter your name.", errEmail: "Please enter a valid email address, e.g. name@example.com.", errFile: "Please attach a DOC, DOCX or PDF file under 25 MB.", errConsent: "Please tick the box to continue.",
+    submit: "Get my quote", submitSample: "Get my free sample", required: "Required", optional: "optional", sending: "Sending…", close: "Close",
+    errName: "Enter your full name, for example Sara Ahmed.", errEmail: "Please enter a valid email address, e.g. name@example.com.", errFile: "Attach a .doc, .docx or .pdf file smaller than 25 MB.", errConsent: "Please tick the box to continue.",
     errServer: "We couldn't send your request. Please try again, or contact us on WhatsApp.",
     thanksTitle: "Thank you. We've got it!", thanksBody: "We've received your request and will email you shortly.", ref: "Your reference", whatsappCta: "Continue on WhatsApp", done: "Done",
   },
   footer: {
     slogan: "Your research, in its best English.",
+    message: "Send us a message",
     tag: "English editing & writing services by native-speaker, PhD-qualified specialists.",
     services: "Services", company: "Company", contact: "Contact", legal: "Legal", terms: "Terms of Service", privacy: "Privacy Policy", refund: "Refund Policy",
     email: "Email", whatsapp: "WhatsApp", phone: "Phone", address: "Address", soon: "Coming soon", rights: "All rights reserved.", follow: "Follow us",
@@ -206,7 +208,7 @@ const en = {
 const ar: typeof en = {
   dir: "rtl",
   brand: "Writing Lab",
-  nav: { pricing: "الأسعار", compare: "المقارنة", sample: "تتبّع التعديلات", process: "كيف نعمل", writing: "خدمات الكتابة", faq: "الأسئلة الشائعة", quote: "عرض سعر فوري", menu: "القائمة", skip: "تخطَّ إلى المحتوى" },
+  nav: { freeSample: "عيّنة مجانية", pricing: "الأسعار", compare: "المقارنة", sample: "تتبّع التعديلات", process: "كيف نعمل", writing: "خدمات الكتابة", faq: "الأسئلة الشائعة", quote: "احصل على عرض سعر", menu: "القائمة", skip: "تخطَّ إلى المحتوى" },
   settings: {
     title: "إعدادات العرض", open: "إعدادات العرض", theme: "المظهر", auto: "تلقائي", light: "نهاري", dark: "ليلي",
     fontSize: "حجم الخط", sizes: { sm: "صغير", md: "افتراضي", lg: "كبير", xl: "كبير جدًا" },
@@ -225,7 +227,7 @@ const ar: typeof en = {
     turn: "مدة التسليم", currency: "العملة", promo: "رمز الخصم", promoApply: "تم تطبيق الرمز", promoBad: "الرمز غير معروف",
     perWord: "للكلمة", subtotal: "المجموع الفرعي", volume: "خصم الكمية", promoLine: "خصم الرمز", total: "سعرك",
     delivery: "التسليم خلال نحو", hours: "ساعات", days: "أيام", save: "وفّر", cta: "ثبّت هذا السعر", note: "يتأكد السعر النهائي بعد مراجعة ملفك. لا يتم أي دفع في هذه الصفحة.",
-    popular: "الأكثر طلبًا", from: "ابتداءً من",
+    popular: "الأكثر طلبًا", from: "ابتداءً من", needWords: "أدخل عدد الكلمات لعرض السعر.",
     turnLabels: { "24h": "24 ساعة", "7d": "7 أيام", "15d": "15 يومًا" },
   },
   tiers: {
@@ -240,11 +242,11 @@ const ar: typeof en = {
     pro: ["مراجعة أقران من خبير في المجال", "تركيز على المجلات عالية التأثير", "مراجعة أعمق للجوهر العلمي والجِدّة"],
   },
   pricing: {
-    wordsUnit: "كلمة", compare: "قارن كل المزايا", controls: "خصّص سعرك",
+    seeIncluded: "اعرض ما يشمله", hideIncluded: "إخفاء التفاصيل", wordsUnit: "كلمة", compare: "قارن كل المزايا", controls: "خصّص سعرك",
     strip: {
       sample: { k: "مجاني", t: "لست متأكدًا بعد؟", d: "أرسل حتى 500 كلمة واحصل على عيّنة تحرير مجانية.", cta: "احصل على عيّنة مجانية" },
       writing: { k: "كتابة", t: "تحتاج من يكتب؟", d: "أبحاث ورسائل وأكثر، تُكتب معك.", cta: "تعرّف على خدمات الكتابة" },
-      inst: { k: "فرق", t: "الجامعات والمجلات", d: "كميات كبيرة وفريق محرّرين مخصص.", cta: "تواصل معنا" },
+      inst: { k: "فرق", t: "الجامعات والمجلات", d: "كميات كبيرة وفريق محرّرين مخصص.", cta: "اطلب عرض سعر للفرق" },
     },
   },
   personas: {
@@ -293,10 +295,11 @@ const ar: typeof en = {
       ] },
     ],
     cta: "احصل على عرض سعر",
+    humanHint: "يعيد صياغة العبارات الجامدة لتُقرأ بطبيعية.",
   },
   show: {
     title: "شاهد بالضبط ما نغيّره", sub: "تحرير حقيقي كما ستستلمه: تتبّع التعديلات في Word مع تعليقات المحرّر على الهامش.",
-    original: "الأصل", tracked: "تتبّع التعديلات", clean: "نسخة نظيفة", comments: "تعليقات المحرّر", hint: "المس أي تعديل مظلّل لقراءة ملاحظة المحرّر.",
+    caption: "مثال: نص إنجليزي محرَّر بتتبّع التعديلات", original: "الأصل", tracked: "تتبّع التعديلات", clean: "نسخة نظيفة", comments: "تعليقات المحرّر", hint: "المس أي تعديل مظلّل لقراءة ملاحظة المحرّر.",
     noteLabel: "ملاحظة المحرّر", none: "اختر تعديلًا لعرض التعليق.",
   },
   live: { title: "شاهد جملة تُحرَّر", sub: "عرض متكرر لما يحدث داخل بحثك.", replay: "معاينة التحرير المباشر", before: "قبل", after: "بعد" },
@@ -347,18 +350,19 @@ const ar: typeof en = {
     ],
   },
   modal: {
-    quoteTitle: "ثبّت عرض سعرك", sampleTitle: "احصل على عيّنة التحرير المجانية",
+    quoteTitle: "احصل على عرض سعرك", sampleTitle: "احصل على عيّنة التحرير المجانية",
     quoteSub: "شاركنا بياناتك وبحثك وسنؤكد السعر خلال ساعات قليلة.", sampleSub: "ارفع حتى 500 كلمة. لا حاجة للدفع.",
-    summary: "عرض سعرك", name: "الاسم الكامل", email: "البريد الإلكتروني", whatsapp: "رقم واتساب (اختياري)", field: "المجال / التخصص",
+    summary: "عرض سعرك", name: "الاسم الكامل", email: "البريد الإلكتروني", whatsapp: "رقم واتساب (اختياري)", field: "المجال / التخصص (اختياري)",
     journal: "المجلة المستهدفة (اختياري)", deadline: "الموعد النهائي (اختياري)", file: "ملف البحث", fileHint: "DOC أو DOCX أو PDF حتى 25 ميجابايت", notes: "ملاحظات للمحرّر (اختياري)",
     service: "الخدمة", svcEdit: "التحرير الإنجليزي", svcWrite: "خدمة كتابة", consent: "أوافق على الشروط وسياسة الخصوصية.",
-    submit: "أرسل طلبي", sending: "جارٍ الإرسال…", close: "إغلاق",
-    errName: "يُرجى إدخال اسمك.", errEmail: "يُرجى إدخال بريد إلكتروني صالح، مثل name@example.com.", errFile: "يُرجى إرفاق ملف DOC أو DOCX أو PDF أقل من 25 ميجابايت.", errConsent: "يُرجى تحديد الخانة للمتابعة.",
+    submit: "احصل على عرض سعري", submitSample: "احصل على عيّنتي المجانية", required: "مطلوب", optional: "اختياري", sending: "جارٍ الإرسال…", close: "إغلاق",
+    errName: "أدخل اسمك الكامل، مثل: سارة أحمد.", errEmail: "يُرجى إدخال بريد إلكتروني صالح، مثل name@example.com.", errFile: "يُرجى إرفاق ملف DOC أو DOCX أو PDF أقل من 25 ميجابايت.", errConsent: "يُرجى تحديد الخانة للمتابعة.",
     errServer: "تعذّر إرسال طلبك. حاول مرة أخرى أو تواصل معنا عبر واتساب.",
     thanksTitle: "شكرًا لك، استلمنا طلبك!", thanksBody: "استلمنا طلبك وسنراسلك عبر البريد قريبًا.", ref: "رقمك المرجعي", whatsappCta: "تابع عبر واتساب", done: "تم",
   },
   footer: {
     slogan: "بحثك… بأفضل إنجليزية.",
+    message: "أرسل لنا رسالة",
     tag: "خدمات التحرير والكتابة بالإنجليزية على يد متخصصين ناطقين بها وحاصلين على الدكتوراه.",
     services: "الخدمات", company: "الشركة", contact: "تواصل معنا", legal: "القانونية", terms: "شروط الخدمة", privacy: "سياسة الخصوصية", refund: "سياسة الاسترداد",
     email: "البريد", whatsapp: "واتساب", phone: "الهاتف", address: "العنوان", soon: "قريبًا", rights: "جميع الحقوق محفوظة.", follow: "تابعنا",

@@ -1,6 +1,6 @@
 "use client";
 import { useApp } from "./Providers";
-import { SEGMENTS } from "@/lib/data";
+import { SOCIAL } from "@/lib/data";
 import Reveal from "./Reveal";
 
 export default function FinalCta() {
@@ -32,7 +32,7 @@ export default function FinalCta() {
             <span className="ms-3 text-xs font-semibold text-muted" dir="ltr">manuscript.docx · Track Changes</span>
           </div>
           <p dir="ltr" lang="en" className="p-6 font-serif text-base leading-relaxed sm:p-8 sm:text-lg">
-            {SEGMENTS.map((g, i) => g.k === "same" ? <span key={i}>{g.t}</span>
+            {SOCIAL.map((g, i) => g.k === "same" ? <span key={i}>{g.t}</span>
               : g.k === "del" ? <del key={i} className="text-rose-600 decoration-rose-600 dark:text-rose-400 dark:decoration-rose-400">{g.t}</del>
               : <span key={i} className="rounded bg-emerald-brand/15 px-0.5 text-emerald-700 underline dark:text-emerald-300 decoration-emerald-brand decoration-2 underline-offset-2">{g.t}</span>)}
           </p>

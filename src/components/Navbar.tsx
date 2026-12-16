@@ -37,7 +37,7 @@ export default function Navbar() {
     <header className={`sticky top-0 z-40 border-b bg-page/80 backdrop-blur-md transition-shadow duration-300 ${scrolled ? "border-line shadow-md shadow-black/5" : "border-transparent"}`}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:rounded focus:bg-cobalt focus:px-3 focus:py-2 focus:text-white">{t.nav.skip}</a>
       <div className="container-x flex h-16 items-center justify-between gap-3">
-        <a href="/" aria-label="Writing Lab" className="shrink-0 whitespace-nowrap"><Logo /></a>
+        <a href="/" aria-label="Writing Lab" className="shrink-0 whitespace-nowrap"><Logo compact /></a>
         <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
           {links.map(([h, l]) => (<a key={h} href={h} className="text-sm font-medium text-muted transition-colors hover:text-ink">{l}</a>))}
         </nav>
@@ -46,7 +46,7 @@ export default function Navbar() {
           <button type="button" onClick={() => setPref("lang", other.code)} lang={other.code} aria-label={`${t.settings.lang}: ${other.label}`}
             className="inline-flex h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-surface px-[10px] text-sm font-semibold text-ink transition-colors hover:border-cobalt sm:px-3">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" /></svg>
-            <span className="sm:hidden">{other.code.toUpperCase()}</span><span className="hidden sm:inline">{other.label}</span>
+            <span>{other.label}</span>
           </button>
           <DisplaySettings />
           <button type="button" onClick={() => openModal("quote")} className="btn-primary hidden whitespace-nowrap !py-2.5 md:inline-flex">{t.nav.quote}</button>
