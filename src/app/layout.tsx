@@ -27,6 +27,13 @@ const din = localFont({
   variable: "--font-din", display: "swap", preload: false, // loads only when Arabic text is shown
 });
 
+// Saudi riyal sign (Unicode U+20C1). No other font here has the glyph yet, so this tiny face supplies just that character.
+// Community font by emran-alhaddad (SIL OFL 1.1), based on the Saudi Central Bank's symbol; swap in the official SVG/font when you have it.
+const riyal = localFont({
+  src: "../fonts/SaudiRiyal.woff2", weight: "400", style: "normal", variable: "--font-riyal", display: "swap", preload: false,
+  declarations: [{ prop: "unicode-range", value: "U+20C0-20C1" }, { prop: "size-adjust", value: "165%" }],
+});
+
 const TITLE = "Writing Lab | English Editing & Academic Writing by PhD-Qualified Editors";
 const DESC = "Publication-ready English editing for research papers and theses. Native-speaker, PhD-qualified subject specialists, instant price calculator, tracked changes, NDA and a free sample edit.";
 
@@ -52,7 +59,7 @@ const INIT = `(function(){try{var p=JSON.parse(localStorage.getItem('wl-prefs')|
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" data-theme="light" suppressHydrationWarning className={`${heading.variable} ${body.variable} ${serif.variable} ${arabic.variable} ${din.variable}`}>
+    <html lang="en" dir="ltr" data-theme="light" suppressHydrationWarning className={`${heading.variable} ${body.variable} ${serif.variable} ${arabic.variable} ${din.variable} ${riyal.variable}`}>
       <head><script dangerouslySetInnerHTML={{ __html: INIT }} /></head>
       <body>
         <JsonLd data={organizationLd()} />

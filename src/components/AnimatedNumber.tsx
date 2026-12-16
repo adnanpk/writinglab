@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 /** Counts to a new value so a price change is legible, and holds an accent colour before settling back (the colour
  *  cue is kept under reduced motion). Always starts from the value currently on screen, so it never dips.
  *  resetKey: when it changes (e.g. currency) the value jumps instead of tweening between unrelated units. */
-export default function AnimatedNumber({ value, format, resetKey }: { value: number; format: (n: number) => string; resetKey?: string }) {
+export default function AnimatedNumber({ value, format, spoken, resetKey }: { value: number; format: (n: number) => string; spoken?: (n: number) => string; resetKey?: string }) {
   const [shown, setShown] = useState(value);
   const live = useRef(value);          // numeric value currently displayed
   const el = useRef<HTMLSpanElement>(null);
@@ -40,7 +40,7 @@ export default function AnimatedNumber({ value, format, resetKey }: { value: num
   return (
     <>
       <span ref={el} aria-hidden="true" className="tabular-nums">{format(shown)}</span>
-      <span className="sr-only">{format(value)}</span>
+      <span className="sr-only">{(spoken ?? format)(value)}</span>
     </>
   );
 }

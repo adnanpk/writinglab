@@ -25,14 +25,15 @@ export interface QuoteInput { tier: TierId; words: number; turn: TurnId; currenc
 export const DEFAULT_QUOTE: QuoteInput = { tier: "premium", words: 5000, turn: "7d", currency: "SAR", promo: "" };
 
 const conv = (sar: number, c: Currency) => (c === "USD" ? sar / SAR_PER_USD : sar);
-// Arabic: number and currency are composed explicitly. Intl's Arabic currency output puts a trailing period on the
-// abbreviation that bidi reordering detaches from the symbol, so we format the number alone and add the label ourselves.
-const AR_CURRENCY: Record<Currency, string> = { SAR: "ر.س", USD: "دولار" };
-export const money = (n: number, c: Currency, lang: string) =>
+// Arabic: number and currency are composed explicitly (Intl's Arabic currency output puts a trailing period on the
+// abbreviation that bidi reordering detaches). SAR uses the Saudi riyal sign U+20C1, drawn by the bundled riyal font;
+// `spoken` swaps it for the word so screen readers do not depend on glyph support.
+const AR_CURRENCY: Record<Currency, string> = { SAR: "\u20C1", USD: "دولار" };
+const AR_SPOKEN: Record<Currency, string> = { SAR: "ريال سعودي", USD: "دولار" };
+export const money = (n: number, c: Currency, lang: string, spoken = false) =>
   lang === "ar"
-    ? `${new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)}\u00A0${AR_CURRENCY[c]}`
+    ? `${new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)}\u00A0${(spoken ? AR_SPOKEN : AR_CURRENCY)[c]}`
     : new Intl.NumberFormat("en-US", { style: "currency", currency: c, maximumFractionDigits: 2 }).format(n);
-
 
 export function computeQuote(q: QuoteInput) {
   const tier = TIERS.find((t) => t.id === q.tier)!;

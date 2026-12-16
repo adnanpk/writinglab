@@ -87,7 +87,7 @@ export default function HeroCalculator() {
                 <h2 id={`plan-${id}`} className="text-lg font-bold">{info.name}</h2>
                 <p className="mt-1 min-h-[2.5rem] text-sm text-muted">{info.tag}</p>
                 <p className="mt-5 flex items-baseline gap-1.5" dir="ltr">
-                  <span className="font-heading text-4xl font-extrabold tracking-tight"><AnimatedNumber value={r.total} format={fmt} resetKey={quote.currency + lang} /></span>
+                  <span className="font-heading text-4xl font-extrabold tracking-tight"><AnimatedNumber value={r.total} format={fmt} spoken={(n) => money(n, quote.currency, lang, true)} resetKey={quote.currency + lang} /></span>
                 </p>
                 <p className="mt-1 text-xs text-muted">{fmt(r.perWord)} / {c.perWord} · {r.words.toLocaleString("en-US")} {p.wordsUnit} · {days}</p>
                 <p className={`mt-1 min-h-[1rem] text-xs font-semibold ${r.words === 0 ? "text-muted" : "text-emerald-brand"}`} role={r.words === 0 ? "status" : undefined}>
