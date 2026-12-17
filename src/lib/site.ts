@@ -23,3 +23,6 @@ export const waLink = (text: string) =>
 
 /** Show the testimonials section only once real, attributable quotes replace the placeholders in lib/i18n.ts. */
 export const SHOW_TESTIMONIALS = false;
+
+/** The site is hidden from search engines until NEXT_PUBLIC_INDEXABLE=true is set (launch day). */
+export const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === "true";

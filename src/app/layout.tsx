@@ -9,7 +9,7 @@ import LeadUploadModal from "@/components/LeadUploadModal";
 import StickyQuoteBar from "@/components/StickyQuoteBar";
 import JsonLd from "@/components/JsonLd";
 import { organizationLd } from "@/lib/schema";
-import { SITE } from "@/lib/site";
+import { SITE, INDEXABLE } from "@/lib/site";
 
 const heading = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
 const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -47,7 +47,9 @@ export const metadata: Metadata = {
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }, { url: "/icon-512.png", sizes: "512x512", type: "image/png" }], shortcut: "/favicon.svg", apple: "/apple-icon.png" },
   openGraph: { type: "website", siteName: "Writing Lab", title: TITLE, description: DESC, url: "/", locale: "en_US", alternateLocale: ["ar_SA"] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC },
-  robots: { index: true, follow: true },
+  robots: INDEXABLE
+    ? { index: true, follow: true }
+    : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noimageindex: true, "max-snippet": 0 } },
 };
 export const viewport: Viewport = {
   width: "device-width", initialScale: 1,
