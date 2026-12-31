@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { CheckCircle, WarningCircle, X } from "@phosphor-icons/react";
 import { useApp } from "./Providers";
 import { computeQuote, money } from "@/lib/pricing";
 import { SITE, waLink } from "@/lib/site";
@@ -101,7 +102,7 @@ export default function LeadUploadModal() {
 
   const label = "mb-1.5 block text-xs font-semibold";
   const errCls = "mt-1 flex items-start gap-1.5 text-xs font-medium text-rose-600 dark:text-rose-400";
-  const ErrIcon = () => (<svg className="mt-px shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 16.5v.5" /></svg>);
+  const ErrIcon = () => <WarningCircle weight="bold" size={14} className="mt-px shrink-0" aria-hidden="true" />;
   const wa = waLink(`Hi Writing Lab, my reference is ${ref}`);
 
   return (
@@ -110,13 +111,13 @@ export default function LeadUploadModal() {
       <div ref={panel} role="dialog" aria-modal="true" aria-labelledby="modal-title"
         className="relative max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-surface p-5 shadow-2xl animate-fadeUp sm:max-w-xl sm:rounded-2xl sm:p-7">
         <button type="button" onClick={closeModal} aria-label={m.close} className="absolute end-3 top-3 grid h-9 w-9 place-items-center rounded-full hover:bg-mist">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          <X weight="bold" size={18} aria-hidden="true" />
         </button>
 
         {status === "done" ? (
           <div className="py-6 text-center">
             <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-brand/15 text-emerald-brand">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+              <CheckCircle weight="bold" size={28} aria-hidden="true" />
             </span>
             <h2 id="modal-title" className="mt-4 text-xl font-extrabold" tabIndex={-1}>{m.thanksTitle}</h2>
             <p className="mt-2 text-sm text-muted">{m.thanksBody}</p>

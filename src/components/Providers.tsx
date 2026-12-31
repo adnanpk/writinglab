@@ -7,7 +7,7 @@ export type ThemePref = "auto" | "light" | "dark";
 export type FontSize = "sm" | "md" | "lg" | "xl";
 export type Accent = "violet" | "cobalt" | "teal" | "rose" | "amber" | "slate";
 export interface Prefs { lang: Lang; theme: ThemePref; fs: FontSize; accent: Accent }
-const DEFAULT_PREFS: Prefs = { lang: "en", theme: "auto", fs: "md", accent: "violet" };
+const DEFAULT_PREFS: Prefs = { lang: "en", theme: "auto", fs: "md", accent: "cobalt" };
 export const STORAGE_KEY = "wl-prefs";
 
 interface Ctx {

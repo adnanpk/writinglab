@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { SlidersHorizontal } from "@phosphor-icons/react";
 import { useApp, type Accent, type FontSize, type ThemePref } from "./Providers";
 
 const ACCENTS: { id: Accent; hex: string }[] = [
-  { id: "violet", hex: "#6954F5" }, { id: "cobalt", hex: "#2563EB" }, { id: "teal", hex: "#0D9488" },
-  { id: "rose", hex: "#E11D48" }, { id: "amber", hex: "#B45309" }, { id: "slate", hex: "#334155" },
+  { id: "cobalt", hex: "#2B59D6" }, { id: "violet", hex: "#6954F5" }, { id: "teal", hex: "#0D9488" },
+  { id: "rose", hex: "#BE123C" }, { id: "amber", hex: "#B45309" }, { id: "slate", hex: "#334155" },
 ];
 const SIZES: FontSize[] = ["sm", "md", "lg", "xl"];
 const THEMES: ThemePref[] = ["auto", "light", "dark"];
@@ -30,9 +31,7 @@ export default function DisplaySettings() {
     <div className="relative" ref={ref}>
       <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-haspopup="dialog" aria-label={s.open} title={s.open}
         className="grid h-[40px] w-[40px] place-items-center rounded-full border border-line bg-surface text-ink hover:border-cobalt">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" />
-        </svg>
+        <SlidersHorizontal weight="bold" size={18} aria-hidden="true" />
       </button>
       {open && (
         <div role="dialog" aria-label={s.title} className="fixed inset-x-3 top-[4.5rem] z-50 max-h-[80vh] overflow-y-auto rounded-2xl sm:absolute sm:inset-x-auto sm:end-0 sm:top-12 sm:w-72 border border-line bg-surface p-4 shadow-xl animate-fadeUp">

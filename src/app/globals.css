@@ -2,42 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Day theme: soft off-white page, deep-indigo ink, violet accent */
+/* Day theme: zinc neutrals, one restrained blue accent. Never pure black. */
 :root, [data-theme="light"] {
   color-scheme: light;
-  --ink: 30 26 58; --bg: 248 247 248; --mist: 241 240 249; --surface: 255 255 255;
-  --line: 224 223 235; --muted: 91 89 110;
-  --sky: 98 83 177; --emerald: 4 120 87;
-  --accent: 105 84 245; --accent-dark: 86 66 224; --accent-fg: 86 66 224;
+  --ink: 24 24 27; --bg: 250 250 250; --mist: 244 244 245; --surface: 255 255 255;
+  --line: 228 228 231; --muted: 82 82 91;
+  --sky: 43 89 214; --emerald: 4 120 87;
+  --accent: 43 89 214; --accent-dark: 33 70 178; --accent-fg: 33 70 178;
 }
-/* Night theme (user choice or device): deep indigo */
+/* Night theme (user choice or device): zinc-950 base */
 [data-theme="dark"] {
   color-scheme: dark;
-  --ink: 236 235 248; --bg: 24 20 52; --mist: 33 28 70; --surface: 40 35 86;
-  --line: 52 47 96; --muted: 165 161 198;
-  --sky: 167 156 255; --emerald: 52 211 153;
-  --accent-fg: 167 156 255;
+  --ink: 244 244 245; --bg: 17 17 20; --mist: 24 24 28; --surface: 31 31 35;
+  --line: 45 45 50; --muted: 161 161 170;
+  --sky: 125 160 255; --emerald: 52 211 153;
+  --accent-fg: 125 160 255;
 }
-/* Always-dark sections (the lower half of the page, like the reference) */
+/* Always-dark bands (alternate with the light bands down the page) */
 [data-surface="dark"] {
   color-scheme: dark;
-  --ink: 240 239 250; --bg: 11 9 26; --mist: 17 14 40; --surface: 25 21 56;
-  --line: 52 47 96; --muted: 165 161 198;
-  --sky: 167 156 255; --emerald: 52 211 153;
-  --accent-fg: 167 156 255;
+  --ink: 244 244 245; --bg: 9 9 11; --mist: 15 15 18; --surface: 24 24 27;
+  --line: 39 39 42; --muted: 161 161 170;
+  --sky: 125 160 255; --emerald: 52 211 153;
+  --accent-fg: 125 160 255;
 }
-/* Accent colour schemes (colour only). Default is violet. */
-[data-accent="cobalt"] { --accent: 37 99 235; --accent-dark: 29 78 216; --accent-fg: 37 99 235; }
+/* Optional accent colours (user's choice in display settings). The default is the blue above. */
+[data-accent="violet"] { --accent: 105 84 245; --accent-dark: 86 66 224; --accent-fg: 86 66 224; }
 [data-accent="teal"]   { --accent: 13 148 136; --accent-dark: 15 118 110; --accent-fg: 15 118 110; }
-[data-accent="rose"]   { --accent: 225 29 72;  --accent-dark: 190 18 60;  --accent-fg: 190 18 60; }
+[data-accent="rose"]   { --accent: 190 18 60;  --accent-dark: 159 18 57;  --accent-fg: 159 18 57; }
 [data-accent="amber"]  { --accent: 180 83 9;   --accent-dark: 146 64 14;  --accent-fg: 180 83 9; }
 [data-accent="slate"]  { --accent: 51 65 85;   --accent-dark: 30 41 59;   --accent-fg: 51 65 85; }
-[data-theme="dark"][data-accent="cobalt"] { --accent-fg: 96 165 250; }
+[data-theme="dark"][data-accent="violet"] { --accent-fg: 167 156 255; }
 [data-theme="dark"][data-accent="teal"]   { --accent-fg: 45 212 191; }
 [data-theme="dark"][data-accent="rose"]   { --accent-fg: 251 113 133; }
 [data-theme="dark"][data-accent="amber"]  { --accent-fg: 251 191 36; }
 [data-theme="dark"][data-accent="slate"]  { --accent-fg: 148 163 184; }
-[data-accent="cobalt"] [data-surface="dark"] { --accent-fg: 96 165 250; }
+[data-accent="violet"] [data-surface="dark"] { --accent-fg: 167 156 255; }
 [data-accent="teal"] [data-surface="dark"]   { --accent-fg: 45 212 191; }
 [data-accent="rose"] [data-surface="dark"]   { --accent-fg: 251 113 133; }
 [data-accent="amber"] [data-surface="dark"]  { --accent-fg: 251 191 36; }
@@ -50,11 +50,12 @@ html[data-fs="lg"] { font-size: 18px; }
 html[data-fs="xl"] { font-size: 20px; }
 
 [id] { scroll-margin-top: 5rem; }
+p, li, dd, figcaption { text-wrap: pretty; } /* avoids one-word last lines */
 body { @apply bg-page text-ink font-body antialiased; }
 h1, h2, h3, h4 { @apply font-heading; }
 :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 4px; }
 /* Arabic version: DIN Next Arabic Black for the big headlines, IBM Plex Sans Arabic for everything else. */
-html[lang="ar"] h1, html[lang="ar"] h2[id$="-h"] { font-family: var(--font-riyal), var(--font-din), var(--font-arabic), sans-serif; font-weight: 900; letter-spacing: 0; } /* big headlines: Black */
+html[lang="ar"] h1, html[lang="ar"] h2[id$="-h"] { font-family: var(--font-riyal), var(--font-din), var(--font-arabic), sans-serif; font-weight: 900; letter-spacing: 0; line-height: 1.3; } /* big headlines: Black; Arabic needs more leading than Latin */
 html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] h4 { letter-spacing: 0; }
 html[lang="ar"] p, html[lang="ar"] li, html[lang="ar"] dd { line-height: 1.8; }
 /* Arabic version: DIN Next Arabic leads every stack, so digits, spaces, punctuation and Latin words inside Arabic text
@@ -73,8 +74,8 @@ html.lang-swap main, html.lang-swap footer { animation: langIn 360ms cubic-bezie
 @layer components {
 .btn-primary { @apply active:scale-[0.98] inline-flex items-center justify-center gap-2 rounded-full bg-cobalt px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-cobalt-dark; }
 .btn-ghost { @apply active:scale-[0.98] inline-flex items-center justify-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-cobalt; }
-.field { @apply w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-muted focus:border-cobalt focus:outline-none; }
-.container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+.field { @apply w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-muted focus:border-cobalt focus:outline-none; }
+.container-x { @apply mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
