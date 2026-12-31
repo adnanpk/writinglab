@@ -22,7 +22,7 @@ export default function BeforeAfterShowcase() {
             <p className="mt-3 text-sm font-medium text-cobalt-fg">{s.caption}</p></div>
         </div>
         <Reveal><div className="mt-8 grid gap-4 lg:grid-cols-[1fr_320px]">
-          <div className="rounded-2xl border border-line bg-surface">
+          <div className="self-start lg:sticky lg:top-24 rounded-2xl border border-line bg-surface">
             <div className="flex items-center justify-between gap-2 border-b border-line p-3">
               <div className="flex rounded-full bg-mist p-1" role="tablist" aria-label="View">
                 {modes.map(([m, l]) => (
