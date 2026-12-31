@@ -4,7 +4,7 @@ import { SlidersHorizontal } from "@phosphor-icons/react";
 import { useApp, type Accent, type FontSize, type ThemePref } from "./Providers";
 
 const ACCENTS: { id: Accent; hex: string }[] = [
-  { id: "cobalt", hex: "#2B59D6" }, { id: "violet", hex: "#6954F5" }, { id: "teal", hex: "#0D9488" },
+  { id: "cobalt", hex: "#C9A24B" }, { id: "violet", hex: "#6954F5" }, { id: "teal", hex: "#0D9488" },
   { id: "rose", hex: "#BE123C" }, { id: "amber", hex: "#B45309" }, { id: "slate", hex: "#334155" },
 ];
 const SIZES: FontSize[] = ["sm", "md", "lg", "xl"];
@@ -25,7 +25,7 @@ export default function DisplaySettings() {
   }, [open]);
 
   const seg = (active: boolean) =>
-    `flex-1 rounded-md px-2 py-1.5 text-xs font-semibold transition-colors ${active ? "bg-cobalt text-white" : "text-ink hover:bg-mist"}`;
+    `flex-1 rounded-md px-2 py-1.5 text-xs font-semibold transition-colors ${active ? "bg-cobalt text-onaccent" : "text-ink hover:bg-mist"}`;
 
   return (
     <div className="relative" ref={ref}>

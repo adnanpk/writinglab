@@ -27,7 +27,7 @@ export default function BeforeAfterShowcase() {
               <div className="flex rounded-full bg-mist p-1" role="tablist" aria-label="View">
                 {modes.map(([m, l]) => (
                   <button key={m} role="tab" aria-selected={mode === m} type="button" onClick={() => setMode(m)}
-                    className={`rounded-full px-3 py-1.5 text-xs font-semibold ${mode === m ? "bg-cobalt text-white" : "text-muted"}`}>{l}</button>
+                    className={`rounded-full px-3 py-1.5 text-xs font-semibold ${mode === m ? "bg-cobalt text-onaccent" : "text-muted"}`}>{l}</button>
                 ))}
               </div>
               <span className="hidden text-xs text-muted sm:block">manuscript.docx</span>

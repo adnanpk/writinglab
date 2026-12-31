@@ -7,7 +7,7 @@ const en = {
   settings: {
     title: "Display settings", open: "Display settings", theme: "Appearance", auto: "Auto", light: "Day", dark: "Night",
     fontSize: "Text size", sizes: { sm: "Small", md: "Default", lg: "Large", xl: "Extra large" },
-    accent: "Colour scheme", colors: { cobalt: "Cobalt", violet: "Violet", teal: "Teal", rose: "Rose", amber: "Amber", slate: "Slate" },
+    accent: "Colour scheme", colors: { cobalt: "Navy & gold", violet: "Violet", teal: "Teal", rose: "Rose", amber: "Amber", slate: "Slate" },
     lang: "Language", reset: "Reset to defaults",
   },
   hero: {
@@ -223,7 +223,7 @@ const ar: typeof en = {
   settings: {
     title: "إعدادات العرض", open: "إعدادات العرض", theme: "المظهر", auto: "تلقائي", light: "نهاري", dark: "ليلي",
     fontSize: "حجم الخط", sizes: { sm: "صغير", md: "افتراضي", lg: "كبير", xl: "كبير جدًا" },
-    accent: "نظام الألوان", colors: { cobalt: "كوبالت", violet: "بنفسجي", teal: "فيروزي", rose: "وردي", amber: "كهرماني", slate: "رمادي" },
+    accent: "نظام الألوان", colors: { cobalt: "كحلي وذهبي", violet: "بنفسجي", teal: "فيروزي", rose: "وردي", amber: "كهرماني", slate: "رمادي" },
     lang: "اللغة", reset: "استعادة الإعدادات الافتراضية",
   },
   hero: {

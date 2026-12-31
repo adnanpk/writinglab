@@ -60,7 +60,7 @@ export default function Footer() {
         <span>© {new Date().getFullYear()} Writing Lab. {f.rights}</span>
       </div>
       {/* Oversized wordmark, decorative */}
-      <p aria-hidden="true" dir="ltr" className="pointer-events-none -mb-[3vw] select-none whitespace-nowrap text-center font-heading text-[17vw] font-extrabold leading-[0.9] tracking-tight text-ink/[0.07]">
+      <p aria-hidden="true" dir="ltr" className="pointer-events-none -mb-[3vw] select-none whitespace-nowrap text-center font-heading text-[17vw] font-medium leading-[0.9] tracking-tight text-ink/[0.07]">
         Writing Lab
       </p>
     </footer>

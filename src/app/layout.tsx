@@ -53,7 +53,7 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = {
   width: "device-width", initialScale: 1,
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#FAFAFA" }, { media: "(prefers-color-scheme: dark)", color: "#111114" }],
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#F6F1E4" }, { media: "(prefers-color-scheme: dark)", color: "#08132A" }],
 };
 
 // Runs before paint: applies saved (or device-derived) theme, text size, accent and language - no flash.

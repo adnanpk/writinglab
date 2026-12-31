@@ -143,7 +143,7 @@ export default function ScrollStory() {
                   <linearGradient id="scanBeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#37C2D9" stopOpacity="0" /><stop offset=".12" stopColor="#37C2D9" /><stop offset=".88" stopColor="#37C2D9" /><stop offset="1" stopColor="#37C2D9" stopOpacity="0" /></linearGradient>
                   <linearGradient id="goldFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#EAD6A1" /><stop offset=".45" stopColor="#C5A059" /><stop offset="1" stopColor="#9A7731" /></linearGradient>
                   <linearGradient id="goldRing" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F3E4B8" /><stop offset=".5" stopColor="#B8903F" /><stop offset="1" stopColor="#E2C98A" /></linearGradient>
-                  <pattern id="gridPat" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#0E6B3A" strokeOpacity=".11" strokeWidth="1" /></pattern>
+                  <pattern id="gridPat" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#1E3A6B" strokeOpacity=".11" strokeWidth="1" /></pattern>
                   <path id="sealArc" d="M -31 0 a 31 31 0 1 1 62 0 a 31 31 0 1 1 -62 0" />
                 </defs>
 
@@ -151,16 +151,16 @@ export default function ScrollStory() {
                 <g id="citations-grid">
                   <rect id="grid" x="24" y="24" width="512" height="632" rx="10" fill="url(#gridPat)" opacity="0" />
                   <g id="margin-guides" opacity="0">
-                    <rect x="48" y="40" width="372" height="520" fill="none" stroke="#0E6B3A" strokeOpacity=".55" strokeWidth="1" strokeDasharray="4 4" />
-                    <line x1="48" y1="40" x2="48" y2="656" stroke="#0E6B3A" strokeOpacity=".25" /><line x1="420" y1="40" x2="420" y2="656" stroke="#0E6B3A" strokeOpacity=".25" />
-                    <line x1="24" y1="566" x2="536" y2="566" stroke="#0E6B3A" strokeOpacity=".3" />
+                    <rect x="48" y="40" width="372" height="520" fill="none" stroke="#1E3A6B" strokeOpacity=".55" strokeWidth="1" strokeDasharray="4 4" />
+                    <line x1="48" y1="40" x2="48" y2="656" stroke="#1E3A6B" strokeOpacity=".25" /><line x1="420" y1="40" x2="420" y2="656" stroke="#1E3A6B" strokeOpacity=".25" />
+                    <line x1="24" y1="566" x2="536" y2="566" stroke="#1E3A6B" strokeOpacity=".3" />
                   </g>
                   <g id="citation-badges">
-                    {CITE_ROWS.map((c) => (<g key={c.label} transform={`translate(12 ${ROWS[c.row].y - 5})`}><g className="cite"><rect width="28" height="16" rx="8" fill="#fff" stroke="#0E6B3A" strokeOpacity=".5" /><text x="14" y="11.6" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0E6B3A">{c.label}</text></g></g>))}
+                    {CITE_ROWS.map((c) => (<g key={c.label} transform={`translate(12 ${ROWS[c.row].y - 5})`}><g className="cite"><rect width="28" height="16" rx="8" fill="#fff" stroke="#1E3A6B" strokeOpacity=".5" /><text x="14" y="11.6" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1E3A6B">{c.label}</text></g></g>))}
                   </g>
                   <g id="references">
-                    <rect className="ref-head" x="48" y="578" width="70" height="6" rx="3" fill="#0E6B3A" />
-                    {REFS.map((r, k) => { const y = 598 + k * 18; return (<g key={r.label} className="ref"><rect x="48" y={y} width="24" height="12" rx="6" fill="#0E6B3A" fillOpacity=".1" /><text x="60" y={y + 9.2} textAnchor="middle" fontSize="8" fontWeight="700" fill="#0E6B3A">{r.label}</text><rect x="80" y={y + 3.5} width={r.w - 80} height="5" rx="2.5" fill="#1F2937" fillOpacity=".55" /></g>); })}
+                    <rect className="ref-head" x="48" y="578" width="70" height="6" rx="3" fill="#C9A24B" />
+                    {REFS.map((r, k) => { const y = 598 + k * 18; return (<g key={r.label} className="ref"><rect x="48" y={y} width="24" height="12" rx="6" fill="#1E3A6B" fillOpacity=".1" /><text x="60" y={y + 9.2} textAnchor="middle" fontSize="8" fontWeight="700" fill="#1E3A6B">{r.label}</text><rect x="80" y={y + 3.5} width={r.w - 80} height="5" rx="2.5" fill="#1F2937" fillOpacity=".55" /></g>); })}
                   </g>
                 </g>
 
@@ -202,7 +202,7 @@ export default function ScrollStory() {
                     <circle r="37" fill="none" stroke="url(#goldRing)" strokeWidth="3" />
                     <circle r="25" fill="#C5A059" fillOpacity=".35" stroke="#fff" strokeOpacity=".55" strokeWidth=".8" />
                     <text fontSize="5.6" fontWeight="700" letterSpacing="1.35" fill="#6E5320"><textPath href="#sealArc">WRITING LAB · CERTIFIED EDITING · PHD REVIEWED ·</textPath></text>
-                    <path d="M-9 1 l6.2 6.4 l12.6 -14" fill="none" stroke="#5B4318" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+                    <g fill="none" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round"><path d="M-14 -9L-6 11L2 -9" stroke="#3B2C0E" /><path d="M-2 -9L6 11L14 -9" stroke="#FFF7E0" /></g>
                     <path d="M-38 -14 A 40 40 0 0 1 -10 -38" fill="none" stroke="#fff" strokeOpacity=".5" strokeWidth="2" strokeLinecap="round" />
                   </g>
                 </g>

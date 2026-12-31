@@ -36,3 +36,9 @@ export const SCATTER = {
   dy: [-5, 4, -7, 5, -4, 7, -5, 3, -8, 4, -3, 6, -5, 2],
   rot: [-1.6, 1.3, -1.9, 1.5, -1.0, 2.1, -1.4, 1.1, -2.2, 1.6, -1.2, 1.9, -1.5, 0.9],
 };
+
+/** 24-point scalloped rosette for the logo (viewBox 100) */
+export const SEAL_POINTS_100 = Array.from({ length: 48 }, (_, k) => {
+  const r = k % 2 === 0 ? 49 : 45; const a = (Math.PI * 2 * k) / 48 - Math.PI / 2;
+  return `${(50 + r * Math.cos(a)).toFixed(2)},${(50 + r * Math.sin(a)).toFixed(2)}`;
+}).join(" ");

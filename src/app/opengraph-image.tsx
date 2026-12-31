@@ -9,13 +9,13 @@ export const contentType = "image/png";
 export default function Image() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 80, background: "#0F172A", color: "#fff" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: 80, background: "#0B1B3A", color: "#F6F1E4" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}<img src={ICON} width="110" height="110" alt="" style={{ borderRadius: 24 }} />
-          <div style={{ fontSize: 56, fontWeight: 800 }}>Writing Lab</div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}<img src={ICON} width="110" height="110" alt="" style={{ borderRadius: 26 }} />
+          <div style={{ fontSize: 56, fontWeight: 700, letterSpacing: 6 }}>WRITING LAB</div>
         </div>
         <div style={{ fontSize: 68, fontWeight: 800, marginTop: 48, lineHeight: 1.1 }}>Publication-ready English, edited by subject specialists</div>
-        <div style={{ fontSize: 30, marginTop: 28, color: "#94A3B8" }}>Native-speaker · PhD-qualified · NDA · Free sample edit</div>
+        <div style={{ fontSize: 30, marginTop: 28, color: "#C9A24B" }}>Native-speaker · PhD-qualified · NDA · Free sample edit</div>
       </div>
     ),
     size,

@@ -17,7 +17,7 @@ export default function HeroEditPeek() {
           : <span key={i} className="rounded bg-emerald-brand/15 px-0.5 text-emerald-800 underline decoration-emerald-brand decoration-2 underline-offset-2 dark:text-emerald-300">{g.t}<sup className="ms-0.5 text-xs font-bold">{(g.c ?? 0) + 1}</sup></span>)}
       </p>
       <ol dir="ltr" lang="en" className="flex flex-wrap gap-2 border-t border-line px-4 py-2.5 text-xs text-muted">
-        {PEEK_NOTES.map((n, i) => (<li key={n} className="flex items-center gap-1.5"><span className="grid h-4 w-4 place-items-center rounded-full bg-cobalt text-xs font-bold leading-none text-white">{i + 1}</span>{n}</li>))}
+        {PEEK_NOTES.map((n, i) => (<li key={n} className="flex items-center gap-1.5"><span className="grid h-4 w-4 place-items-center rounded-full bg-cobalt text-xs font-bold leading-none text-onaccent">{i + 1}</span>{n}</li>))}
       </ol>
       <figcaption className="sr-only">{t.show.caption}</figcaption>
     </figure>

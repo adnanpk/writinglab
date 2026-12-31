@@ -29,7 +29,7 @@ export default function HeroCalculator() {
         className={`relative flex flex-col rounded-[2rem] bg-surface transition-shadow duration-300 hover:shadow-[0_24px_48px_-16px_rgba(24,24,27,0.12)] ${featured ? `border-2 border-cobalt p-6 sm:p-10 ${SHADOW}` : `border border-line p-6 sm:p-7 ${SHADOW}`}`}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 id={`plan-${id}`} className={`font-heading font-semibold tracking-tight ${featured ? "text-2xl" : "text-xl"}`}>{info.name}</h2>
-          {tier.popular && <span className="rounded-full bg-cobalt px-3 py-1 text-xs font-semibold text-white">{c.popular}</span>}
+          {tier.popular && <span className="rounded-full bg-cobalt px-3 py-1 text-xs font-semibold text-onaccent">{c.popular}</span>}
         </div>
         <p className="mt-2 max-w-[48ch] text-sm leading-relaxed text-muted">{info.tag}</p>
         <p className="mt-6 flex items-baseline gap-1.5" dir="ltr">

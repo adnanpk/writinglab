@@ -181,7 +181,7 @@ export default function LeadUploadModal() {
 
             <div className="mt-4">
               <label htmlFor="f-file" className={label}>{m.file}{fileRequired && <span aria-hidden="true" className="text-rose-600 dark:text-rose-400"> *</span>}</label>
-              <input id="f-file" type="file" accept=".doc,.docx,.pdf" className="field file:me-3 file:rounded-md file:border-0 file:bg-cobalt file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white"
+              <input id="f-file" type="file" accept=".doc,.docx,.pdf" className="field file:me-3 file:rounded-md file:border-0 file:bg-cobalt file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-onaccent"
                 onChange={(e) => { setFile(e.target.files?.[0] ?? null); touch("file"); }} aria-invalid={!!err("file")} aria-describedby="f-file-h" />
               <p id="f-file-h" className={err("file") ? errCls : "mt-1 text-xs text-muted"}>{err("file") && <ErrIcon />}{err("file") || m.fileHint}</p>
             </div>

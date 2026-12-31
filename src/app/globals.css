@@ -2,46 +2,41 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Day theme: zinc neutrals, one restrained blue accent. Never pure black. */
+/* Brand: navy, cream and gold (Direction 2, "The Seal"). Day theme = cream paper + navy ink; never pure black. */
 :root, [data-theme="light"] {
   color-scheme: light;
-  --ink: 24 24 27; --bg: 250 250 250; --mist: 244 244 245; --surface: 255 255 255;
-  --line: 228 228 231; --muted: 82 82 91;
-  --sky: 43 89 214; --emerald: 4 120 87;
-  --accent: 43 89 214; --accent-dark: 33 70 178; --accent-fg: 33 70 178;
+  --ink: 11 27 58; --bg: 246 241 228; --mist: 238 232 214; --surface: 251 248 240;
+  --line: 221 213 192; --muted: 93 101 120;
+  --sky: 30 58 107; --emerald: 4 120 87; --gold: 201 162 75; --gold-fg: 138 106 34;
+  --accent: 11 27 58; --accent-dark: 5 14 36; --accent-fg: 30 58 107; --accent-on: 246 241 228;
 }
-/* Night theme (user choice or device): zinc-950 base */
+/* Night theme (user choice or device): deep navy base, gold accent */
 [data-theme="dark"] {
   color-scheme: dark;
-  --ink: 244 244 245; --bg: 17 17 20; --mist: 24 24 28; --surface: 31 31 35;
-  --line: 45 45 50; --muted: 161 161 170;
-  --sky: 125 160 255; --emerald: 52 211 153;
-  --accent-fg: 125 160 255;
+  --ink: 246 241 228; --bg: 8 19 42; --mist: 13 29 60; --surface: 17 38 78;
+  --line: 34 54 94; --muted: 160 172 196;
+  --sky: 143 170 224; --emerald: 52 211 153; --gold-fg: 218 184 106;
+  --accent: 201 162 75; --accent-dark: 176 138 52; --accent-fg: 218 184 106; --accent-on: 11 27 58;
 }
 /* Always-dark bands (alternate with the light bands down the page) */
 [data-surface="dark"] {
   color-scheme: dark;
-  --ink: 244 244 245; --bg: 9 9 11; --mist: 15 15 18; --surface: 24 24 27;
-  --line: 39 39 42; --muted: 161 161 170;
-  --sky: 125 160 255; --emerald: 52 211 153;
-  --accent-fg: 125 160 255;
+  --ink: 246 241 228; --bg: 11 27 58; --mist: 15 34 70; --surface: 19 42 84;
+  --line: 36 56 98; --muted: 160 172 196;
+  --sky: 143 170 224; --emerald: 52 211 153; --gold-fg: 218 184 106;
+  --accent: 201 162 75; --accent-dark: 176 138 52; --accent-fg: 218 184 106; --accent-on: 11 27 58;
 }
-/* Optional accent colours (user's choice in display settings). The default is the blue above. */
-[data-accent="violet"] { --accent: 105 84 245; --accent-dark: 86 66 224; --accent-fg: 86 66 224; }
-[data-accent="teal"]   { --accent: 13 148 136; --accent-dark: 15 118 110; --accent-fg: 15 118 110; }
-[data-accent="rose"]   { --accent: 190 18 60;  --accent-dark: 159 18 57;  --accent-fg: 159 18 57; }
-[data-accent="amber"]  { --accent: 180 83 9;   --accent-dark: 146 64 14;  --accent-fg: 180 83 9; }
-[data-accent="slate"]  { --accent: 51 65 85;   --accent-dark: 30 41 59;   --accent-fg: 51 65 85; }
-[data-theme="dark"][data-accent="violet"] { --accent-fg: 167 156 255; }
-[data-theme="dark"][data-accent="teal"]   { --accent-fg: 45 212 191; }
-[data-theme="dark"][data-accent="rose"]   { --accent-fg: 251 113 133; }
-[data-theme="dark"][data-accent="amber"]  { --accent-fg: 251 191 36; }
-[data-theme="dark"][data-accent="slate"]  { --accent-fg: 148 163 184; }
-[data-accent="violet"] [data-surface="dark"] { --accent-fg: 167 156 255; }
-[data-accent="teal"] [data-surface="dark"]   { --accent-fg: 45 212 191; }
-[data-accent="rose"] [data-surface="dark"]   { --accent-fg: 251 113 133; }
-[data-accent="amber"] [data-surface="dark"]  { --accent-fg: 251 191 36; }
-[data-accent="slate"] [data-surface="dark"]  { --accent-fg: 148 163 184; }
+/* Optional accent colours (user's choice in display settings). The default is the navy and gold above. */
+[data-accent="violet"] { --accent: 105 84 245; --accent-dark: 86 66 224; --accent-fg: 86 66 224; --accent-on: 255 255 255; }
+[data-accent="teal"] { --accent: 13 148 136; --accent-dark: 15 118 110; --accent-fg: 15 118 110; --accent-on: 255 255 255; }
+[data-accent="rose"] { --accent: 190 18 60; --accent-dark: 159 18 57; --accent-fg: 159 18 57; --accent-on: 255 255 255; }
+[data-accent="amber"] { --accent: 180 83 9; --accent-dark: 146 64 14; --accent-fg: 180 83 9; --accent-on: 255 255 255; }
+[data-accent="slate"] { --accent: 51 65 85; --accent-dark: 30 41 59; --accent-fg: 51 65 85; --accent-on: 255 255 255; }
+[data-theme="dark"][data-accent="violet"], [data-accent="violet"] [data-surface="dark"] { --accent: 105 84 245; --accent-dark: 86 66 224; --accent-fg: 167 156 255; --accent-on: 255 255 255; }
+[data-theme="dark"][data-accent="teal"], [data-accent="teal"] [data-surface="dark"] { --accent: 13 148 136; --accent-dark: 15 118 110; --accent-fg: 45 212 191; --accent-on: 255 255 255; }
+[data-theme="dark"][data-accent="rose"], [data-accent="rose"] [data-surface="dark"] { --accent: 190 18 60; --accent-dark: 159 18 57; --accent-fg: 251 113 133; --accent-on: 255 255 255; }
+[data-theme="dark"][data-accent="amber"], [data-accent="amber"] [data-surface="dark"] { --accent: 180 83 9; --accent-dark: 146 64 14; --accent-fg: 251 191 36; --accent-on: 255 255 255; }
+[data-theme="dark"][data-accent="slate"], [data-accent="slate"] [data-surface="dark"] { --accent: 51 65 85; --accent-dark: 30 41 59; --accent-fg: 148 163 184; --accent-on: 255 255 255; }
 
 /* Font-size steps scale every rem-based Tailwind size */
 html { font-size: 16px; scroll-behavior: smooth; }
@@ -53,6 +48,8 @@ html[data-fs="xl"] { font-size: 20px; }
 p, li, dd, figcaption { text-wrap: pretty; } /* avoids one-word last lines */
 body { @apply bg-page text-ink font-body antialiased; }
 h1, h2, h3, h4 { @apply font-heading; }
+/* Latin headings: Newsreader at a calm Medium (Arabic headings are handled below) */
+html:not([lang="ar"]) :is(h1, h2, h3, h4) { font-weight: 500 !important; letter-spacing: -0.015em; }
 :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 4px; }
 /* Arabic version: DIN Next Arabic Black for the big headlines, IBM Plex Sans Arabic for everything else. */
 html[lang="ar"] :is(h1, h2, h3, h4) { font-family: var(--font-riyal), var(--font-din), var(--font-arabic), sans-serif; font-weight: 500 !important; letter-spacing: 0; line-height: 1.35; } /* headings: Medium for small, Regular for big titles, never Black; Arabic needs more leading than Latin */
@@ -74,7 +71,7 @@ html[dir="rtl"] .seg-pill { --dir: -1; }
 html.lang-swap main, html.lang-swap footer { animation: langIn 360ms cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 @layer components {
-.btn-primary { @apply active:scale-[0.98] inline-flex items-center justify-center gap-2 rounded-full bg-cobalt px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-cobalt-dark; }
+.btn-primary { @apply active:scale-[0.98] inline-flex items-center justify-center gap-2 rounded-full bg-cobalt px-6 py-3 text-sm font-semibold text-onaccent transition-colors hover:bg-cobalt-dark; }
 .btn-ghost { @apply active:scale-[0.98] inline-flex items-center justify-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-cobalt; }
 .field { @apply w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink placeholder:text-muted focus:border-cobalt focus:outline-none; }
 .container-x { @apply mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10; }
@@ -84,8 +81,8 @@ html.lang-swap main, html.lang-swap footer { animation: langIn 360ms cubic-bezie
 }
 
 /* ---------- Scroll story ("How it works"): 4-stage sticky manuscript card ---------- */
-.ss { --st-em: #0E6B3A; --st-em-fg: #fff; --st-em-soft: rgba(14, 107, 58, 0.10); --stage-top: 4rem; position: relative; }
-[data-theme="dark"] .ss, [data-surface="dark"] .ss { --st-em: #34D399; --st-em-fg: #052E1B; --st-em-soft: rgba(52, 211, 153, 0.14); }
+.ss { --st-em: #0B1B3A; --st-em-fg: #F6F1E4; --st-em-soft: rgba(11, 27, 58, 0.08); --stage-top: 4rem; position: relative; }
+[data-theme="dark"] .ss, [data-surface="dark"] .ss { --st-em: #C9A24B; --st-em-fg: #0B1B3A; --st-em-soft: rgba(201, 162, 75, 0.16); }
 .ss-story { display: grid; grid-template-columns: 45% 55%; position: relative; }
 .ss-steps { grid-column: 1; grid-row: 1; position: relative; padding-inline-end: clamp(12px, 3vw, 48px); }
 .ss-stage { grid-column: 2; grid-row: 1; position: sticky; top: var(--stage-top); align-self: start; height: calc(100vh - var(--stage-top)); display: grid; place-items: center; perspective: 1600px; }
@@ -100,7 +97,7 @@ html.lang-swap main, html.lang-swap footer { animation: langIn 360ms cubic-bezie
 html[dir="rtl"] .ss-chip { padding: 5px 6px 5px 12px; }
 .ss-chip i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--st-em-soft); color: var(--st-em); font-style: normal; font-size: 0.75rem; font-weight: 700; }
 .ss-btn { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; margin-top: 26px; padding: 14px 24px; border-radius: 999px; background: var(--st-em); color: var(--st-em-fg); font-weight: 600; font-size: 0.98rem;
-  box-shadow: 0 1px 1px rgba(14, 107, 58, 0.35), 0 6px 14px -4px rgba(14, 107, 58, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22); transition: box-shadow 0.3s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s; }
+  box-shadow: 0 1px 1px rgba(11, 27, 58, 0.35), 0 6px 14px -4px rgba(11, 27, 58, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18); transition: box-shadow 0.3s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s; }
 .ss-btn:hover { filter: brightness(0.93); transform: translateY(-1px); }
 .ss-btn:active { transform: scale(0.98); }
 .ss-btn svg { width: 18px; height: 18px; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
