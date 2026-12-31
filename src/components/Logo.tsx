@@ -1,3 +1,5 @@
+"use client";
+import { useApp } from "./Providers";
 import { SEAL_POINTS_100 } from "@/lib/storyGeometry";
 
 /** The Writing Lab seal: a scalloped navy rosette with a "W" made of two crossing V-strokes (cream = the error, gold = the correction). */
@@ -14,12 +16,19 @@ export function LogoMark({ size = 36 }: { size?: number }) {
   );
 }
 export default function Logo({ light = false, compact = false }: { light?: boolean; compact?: boolean }) {
+  const { lang } = useApp();
+  const ar = lang === "ar";
   return (
-    <span className="inline-flex items-center gap-2.5" dir="ltr">
+    <span className="inline-flex items-center gap-2.5" dir={ar ? "rtl" : "ltr"}>
       <LogoMark />
-      <span className={`${compact ? "max-[379px]:hidden " : ""}whitespace-nowrap font-serif text-[15px] font-medium uppercase tracking-[0.2em] sm:text-[17px] ${light ? "text-white" : "text-ink"}`}>
-        Writing Lab
-      </span>
+      {ar ? (
+        // Arabic lockup: the Arabic name in DIN Next Arabic Bold, no tracking (it would break the joins)
+        <span className={`${compact ? "max-[379px]:hidden " : ""}whitespace-nowrap font-body text-[21px] font-bold leading-none sm:text-[24px] ${light ? "text-white" : "text-ink"}`}>مختبر الكتابة</span>
+      ) : (
+        <span className={`${compact ? "max-[379px]:hidden " : ""}whitespace-nowrap font-serif text-[15px] font-medium uppercase tracking-[0.2em] sm:text-[17px] ${light ? "text-white" : "text-ink"}`}>
+          Writing Lab
+        </span>
+      )}
     </span>
   );
 }
