@@ -1,4 +1,5 @@
 "use client";
+import { Star } from "@phosphor-icons/react";
 import { useApp } from "./Providers";
 import Reveal from "./Reveal";
 export default function Testimonials() {
@@ -14,7 +15,7 @@ export default function Testimonials() {
           {t.testi.items.map((x) => (
             <li key={x.n} className="w-[85%] shrink-0 snap-start sm:w-[22rem]">
               <figure className="flex h-full flex-col rounded-2xl border border-line bg-surface p-6">
-                <div className="flex gap-0.5 text-amber-400" aria-hidden="true">{"★★★★★"}</div>
+                <div className="flex gap-0.5 text-amber-500" aria-hidden="true">{[0, 1, 2, 3, 4].map((n) => <Star key={n} weight="fill" size={16} />)}</div>
                 <blockquote className="mt-4 flex-1 text-sm leading-relaxed">“{x.q}”</blockquote>
                 <figcaption className="mt-5 border-t border-line pt-4 text-xs"><span className="font-bold">{x.n}</span><span className="block text-muted">{x.r}</span></figcaption>
               </figure>

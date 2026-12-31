@@ -48,11 +48,11 @@ export default function WorkflowSteps() {
   const Dot = () => <span className="absolute end-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-cobalt shadow-[0_0_0_5px_rgb(var(--accent)/0.25)] rtl:-translate-x-1/2" />;
 
   return (
-    <section id="process" aria-labelledby="flow-h" className="bg-mist py-16 sm:py-24">
+    <section id="process" aria-labelledby="flow-h" className="bg-mist py-20 sm:py-28">
       <div className="container-x">
-        <div className="mx-auto max-w-2xl text-center">
-            <h2 id="flow-h" className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t.flow.title}</h2>
-            <p className="mt-3 text-muted">{t.flow.sub}</p>
+        <div className="grid items-end gap-6 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+            <h2 id="flow-h" className="max-w-[22ch] text-balance font-semibold leading-[1.05] tracking-[-0.035em] text-3xl sm:text-4xl lg:text-5xl">{t.flow.title}</h2>
+            <p className="max-w-[55ch] text-base leading-relaxed text-muted">{t.flow.sub}</p>
           </div>
 
         <div ref={ref} className="relative mt-14">

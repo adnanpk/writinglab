@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { Globe, List, X } from "@phosphor-icons/react";
 import Logo from "./Logo";
 import DisplaySettings from "./DisplaySettings";
 import { useApp } from "./Providers";
@@ -45,13 +46,13 @@ export default function Navbar() {
           {/* Visible language switch (not inside the display settings) */}
           <button type="button" onClick={() => setPref("lang", other.code)} lang={other.code} aria-label={`${t.settings.lang}: ${other.label}`}
             className="inline-flex h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-surface px-[10px] text-sm font-semibold text-ink transition-colors hover:border-cobalt sm:px-3">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" /></svg>
+            <Globe weight="bold" size={16} aria-hidden="true" />
             <span>{other.label}</span>
           </button>
           <DisplaySettings />
           <button type="button" onClick={() => openModal("quote")} className="btn-primary hidden whitespace-nowrap !py-2.5 md:inline-flex">{t.nav.quote}</button>
           <button type="button" className="grid h-[40px] w-[40px] place-items-center rounded-full border border-line lg:hidden" aria-expanded={open} aria-label={t.nav.menu} onClick={() => setOpen((o) => !o)}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">{open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}</svg>
+            {open ? <X weight="bold" size={18} aria-hidden="true" /> : <List weight="bold" size={18} aria-hidden="true" />}
           </button>
         </div>
       </div>

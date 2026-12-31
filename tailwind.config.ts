@@ -12,7 +12,7 @@ const config: Config = {
         cobalt: { DEFAULT: v("accent"), dark: v("accent-dark"), fg: v("accent-fg") },
         sky: { brand: v("sky") },
         emerald: { brand: v("emerald") },
-        navy: "#120F2E", // always-dark surface (hero panels, footer)
+        navy: "#09090B", // always-dark surface (hero panels, footer)
       },
       fontFamily: {
         heading: ["var(--font-heading)", "var(--font-din)", "var(--font-arabic)", "sans-serif"],

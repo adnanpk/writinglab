@@ -9,6 +9,7 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
     "googleapis": "^190.0.0",
     "next": "^15.5.29",
     "nodemailer": "^6.10.1",

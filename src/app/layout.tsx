@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter, Newsreader, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Outfit, Geist, Newsreader, IBM_Plex_Sans_Arabic } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import Providers from "@/components/Providers";
@@ -11,8 +11,8 @@ import JsonLd from "@/components/JsonLd";
 import { organizationLd } from "@/lib/schema";
 import { SITE, INDEXABLE } from "@/lib/site";
 
-const heading = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
-const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const heading = Outfit({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
+const body = Geist({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
 // Arabic text: DIN Next Arabic (Regular 400, Medium 500, Bold 700, Black 900), supplied by the site owner (licence to be confirmed by them).
 // IBM Plex Sans Arabic (free, OFL) stays as a fallback only.
@@ -53,11 +53,11 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = {
   width: "device-width", initialScale: 1,
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#F8F7F8" }, { media: "(prefers-color-scheme: dark)", color: "#110E24" }],
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#FAFAFA" }, { media: "(prefers-color-scheme: dark)", color: "#111114" }],
 };
 
 // Runs before paint: applies saved (or device-derived) theme, text size, accent and language - no flash.
-const INIT = `(function(){try{var p=JSON.parse(localStorage.getItem('wl-prefs')||'{}');var d=document.documentElement;var th=p.theme||'auto';if(th==='auto')th=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',th);d.setAttribute('data-fs',p.fs||'md');d.setAttribute('data-accent',p.accent||'violet');var l=p.lang;if(!l){var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];l=ls.some(function(x){return /^ar/i.test(x)})?'ar':'en'}d.lang=l;d.dir=l==='ar'?'rtl':'ltr'}catch(e){}})();`;
+const INIT = `(function(){try{var p=JSON.parse(localStorage.getItem('wl-prefs')||'{}');var d=document.documentElement;var th=p.theme||'auto';if(th==='auto')th=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',th);d.setAttribute('data-fs',p.fs||'md');d.setAttribute('data-accent',p.accent||'cobalt');var l=p.lang;if(!l){var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];l=ls.some(function(x){return /^ar/i.test(x)})?'ar':'en'}d.lang=l;d.dir=l==='ar'?'rtl':'ltr'}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { CaretDown, Check, Minus } from "@phosphor-icons/react";
 import { useApp } from "./Providers";
 import Reveal from "./Reveal";
 import { TIERS } from "@/lib/pricing";
@@ -12,13 +13,13 @@ export default function ComparisonMatrix() {
   const hide = (i: number) => (i === sel ? "" : "max-md:hidden");
   const toggle = (i: number) => setOpen((o) => ({ ...o, [i]: !o[i] }));
   return (
-    <section id="compare" aria-labelledby="compare-h" className="bg-page py-16 sm:py-24">
+    <section id="compare" aria-labelledby="compare-h" className="bg-page py-20 sm:py-28">
       <div className="container-x">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 id="compare-h" className="text-3xl font-extrabold tracking-tight sm:text-4xl">{m.title}</h2>
-          <p className="mt-3 text-muted">{m.sub}</p>
+        <div className="grid items-end gap-6 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+          <h2 id="compare-h" className="max-w-[22ch] text-balance font-semibold leading-[1.05] tracking-[-0.035em] text-3xl sm:text-4xl lg:text-5xl">{m.title}</h2>
+          <p className="max-w-[55ch] text-base leading-relaxed text-muted">{m.sub}</p>
         </div>
-        <Reveal><div className="relative mt-10 overflow-x-auto rounded-2xl border border-line bg-surface">
+        <Reveal><div className="relative mt-10 overflow-x-auto rounded-[2rem] border border-line bg-surface shadow-[0_20px_40px_-15px_rgba(24,24,27,0.06)]">
           <div role="tablist" aria-label={m.title} className="grid grid-cols-3 gap-1 border-b border-line bg-mist p-1 md:hidden">
             {TIERS.map((tier, i) => (
               <button key={tier.id} role="tab" type="button" aria-selected={sel === i} onClick={() => setSel(i)}
@@ -45,7 +46,7 @@ export default function ComparisonMatrix() {
                   <th colSpan={4} scope="colgroup" className="p-0 text-start">
                     <button type="button" aria-expanded={!!open[gi]} aria-controls={`grp-${gi}`} onClick={() => toggle(gi)} className="flex w-full items-center justify-between gap-3 px-5 py-4 text-start font-semibold hover:bg-mist">
                       {grp.g}
-                      <svg className={`shrink-0 transition-transform ${open[gi] ? "rotate-180" : ""}`} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                      <CaretDown weight="bold" size={18} className={`shrink-0 transition-transform ${open[gi] ? "rotate-180" : ""}`} aria-hidden="true" />
                     </button>
                   </th>
                 </tr>
@@ -55,8 +56,8 @@ export default function ComparisonMatrix() {
                     {row.v.map((v, i) => (
                       <td key={i} className={`px-4 py-3.5 text-center md:px-5 ${hide(i)}`}>
                         {typeof v === "string" ? <span className="text-xs font-semibold">{v}</span>
-                          : v ? (<><svg className="mx-auto text-emerald-brand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg><span className="sr-only">{m.yes}</span></>)
-                          : (<><span className="text-muted" aria-hidden="true">—</span><span className="sr-only">{m.no}</span></>)}
+                          : v ? (<><Check weight="bold" size={18} className="mx-auto text-emerald-brand" aria-hidden="true" /><span className="sr-only">{m.yes}</span></>)
+                          : (<><Minus weight="bold" size={16} className="mx-auto text-muted" aria-hidden="true" /><span className="sr-only">{m.no}</span></>)}
                       </td>
                     ))}
                   </tr>
