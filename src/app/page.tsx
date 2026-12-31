@@ -2,8 +2,7 @@ import HeroCalculator from "@/components/HeroCalculator";
 import TrustBar from "@/components/TrustBar";
 import ComparisonMatrix from "@/components/ComparisonMatrix";
 import BeforeAfterShowcase from "@/components/BeforeAfterShowcase";
-import LiveEditAnimation from "@/components/LiveEditAnimation";
-import WorkflowSteps from "@/components/WorkflowSteps";
+import ScrollStory from "@/components/ScrollStory";
 import WritingServices from "@/components/WritingServices";
 import Testimonials from "@/components/Testimonials";
 import FaqAccordion from "@/components/FaqAccordion";
@@ -22,10 +21,9 @@ export default function Home() {
   // testimonials gated off an even number of bands remain and the last one is light.
   const bands: ReactNode[] = [
     <TrustBar key="trust" />,
+    <ScrollStory key="story" />,
     <BeforeAfterShowcase key="show" />,
     <ComparisonMatrix key="compare" />,
-    <LiveEditAnimation key="live" />,
-    <WorkflowSteps key="flow" />,
     <WritingServices key="writing" />,
     ...(SHOW_TESTIMONIALS ? [<Testimonials key="testi" />] : []),
     <FaqAccordion key="faq" />,

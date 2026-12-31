@@ -53,6 +53,17 @@ const en = {
     ],
   },
   cta: { title: "Get your manuscript ready now", sub: "Edited by native-speaker, PhD-qualified specialists. Start with a free sample.", primary: "Get a free sample", secondary: "Get an instant quote", note: "No payment needed to start." },
+  story: {
+    title: "From Rough Draft to Publication-Ready",
+    sub: "Watch how PhD editors turn a messy manuscript into a journal-ready paper, one careful pass at a time.",
+    cta: "Upload Your Manuscript", svgTitle: "Manuscript being edited",
+    stages: [
+      { chip: "The raw draft", h: "Your research is solid. The phrasing shouldn\u2019t hold it back.", p: "Submit your rough manuscript in any format\u2014early draft, thesis chapter, or journal revision.", desc: "Stage 1 of 4: a rough draft with scattered lines and underlined problem phrases." },
+      { chip: "Structural assembly & precision editing", h: "PhD subject specialists refine grammar, tone, and scholarly flow.", p: "Human-led line editing preserves your authentic voice while eliminating ambiguity.", desc: "Stage 2 of 4: lines aligned into a clean column, a scanner sweeping the page, edits marked with green checks and Track Changes badges." },
+      { chip: "Citation & formatting alignment", h: "Aligned to Scopus, Web of Science, and target journal guidelines.", p: "Margins, headings, and reference styles locked to exact publisher specifications.", desc: "Stage 3 of 4: the card tilts to show margin guides, a grid, citation badges and a reference list locked into place." },
+      { chip: "Publication-ready certificate", h: "Submission-ready\u2014backed by an official editing certificate.", p: "Review clean Track Changes and download your signed certificate of editing.", desc: "Stage 4 of 4: the finished manuscript upright, stamped with a gold certificate of editing seal." },
+    ],
+  },
   trust: {
     items: [
       { t: "NDA on request", d: "Signed non-disclosure agreement for every project" },
@@ -258,6 +269,17 @@ const ar: typeof en = {
     ],
   },
   cta: { title: "جهّز بحثك الآن", sub: "يحرّره متخصصون ناطقون بالإنجليزية وحاصلون على الدكتوراه. ابدأ بعيّنة مجانية.", primary: "احصل على عيّنة مجانية", secondary: "احصل على عرض سعر فوري", note: "لا حاجة للدفع للبدء." },
+  story: {
+    title: "من المسودة الأولى إلى الجاهزية للنشر",
+    sub: "شاهد كيف يحوّل محرّرون حاصلون على الدكتوراه مخطوطة غير مرتّبة إلى بحث جاهز للمجلات، خطوة بعد خطوة.",
+    cta: "ارفع مخطوطتك", svgTitle: "مخطوطة قيد التحرير",
+    stages: [
+      { chip: "المسودة الأولى", h: "بحثك متين. ولا ينبغي لصياغته أن تحجبه.", p: "أرسل مخطوطتك الأولية بأي صيغة: مسودة مبكرة أو فصل من رسالة أو مراجعة لمجلة.", desc: "المرحلة 1 من 4: مسودة أولية بسطور متفرقة وعبارات إشكالية مسطّرة." },
+      { chip: "ترتيب البنية والتحرير الدقيق", h: "يصقل متخصصون حاصلون على الدكتوراه القواعد والنبرة والتسلسل العلمي.", p: "تحرير بشري يحافظ على صوتك الأصيل ويزيل الغموض.", desc: "المرحلة 2 من 4: السطور مصطفّة في عمود نظيف، وماسح يجتاز الصفحة، والتعديلات معلَّمة بعلامات خضراء وشارات تتبّع التعديلات." },
+      { chip: "مواءمة الاستشهادات والتنسيق", h: "متوافق مع Scopus وWeb of Science وإرشادات المجلة المستهدفة.", p: "الهوامش والعناوين وأنماط المراجع مضبوطة وفق مواصفات الناشر بدقة.", desc: "المرحلة 3 من 4: تميل البطاقة لتُظهر أدلة الهوامش وشبكة وشارات استشهاد وقائمة مراجع مثبّتة في أماكنها." },
+      { chip: "شهادة الجاهزية للنشر", h: "جاهز للتقديم، وبشهادة تحرير رسمية.", p: "راجع تتبّع التعديلات النظيف ونزّل شهادة التحرير الموقّعة.", desc: "المرحلة 4 من 4: المخطوطة النهائية قائمة ومختومة بختم ذهبي لشهادة التحرير." },
+    ],
+  },
   trust: {
     items: [
       { t: "اتفاقية عدم إفصاح", d: "اتفاقية موقّعة لكل مشروع عند الطلب" },
